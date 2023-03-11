@@ -1,4 +1,4 @@
-# List of training style
+# List of Training Style
 
 ### 参考
 + 
