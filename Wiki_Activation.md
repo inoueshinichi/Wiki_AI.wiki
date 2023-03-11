@@ -6,7 +6,7 @@
 # List of Activation for AI Model
 
 ## Activations
-| (1)Year | (2)Name | (3)Feature | (4)Formula | (5)Detail | (6)Commertial | (7)Derived | (8)Note | (9)Lib URL | (10)Ori URL |
+| (1)Year | (2)Name | (3)Feature | (4)Formula | (5)Detail | (6)Commartial | (7)Derived | (8)Note | (9)Lib URL | (10)Ori URL |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | (1)- | (2)sigmoid | (3)[-∞,∞] -> [-1,+1] | (4) $sigmoid(x)$ |(5)- | (6)- | (7)- | (8)- | (9)- | (10)- |
 | (1)- | (2)softmax | (3)- | (4) $softmax(x)$ | (5)- | (6)- | (7)- | (8)- | (9)- | (10)- |
