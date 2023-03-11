@@ -1,3 +1,5 @@
+# List of Data Augmentation
+
 ### 参考
 + AugMix https://ai-scholar.tech/articles/data-augmentation/AugMix
 + AutoAugment https://qiita.com/kuz44ma69/items/ad5beac17c228e75b8fe
