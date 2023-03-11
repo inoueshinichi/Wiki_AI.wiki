@@ -1,4 +1,4 @@
-# List of Image Models
+# List of Image Classify Models
 
 ### 参考
 + 
