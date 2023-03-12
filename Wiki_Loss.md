@@ -1,7 +1,7 @@
 # List of Loss
 
 ### 参考
-+ 
++ torch.nn https://pytorch.org/docs/stable/nn.html
 + 
 + 
 
