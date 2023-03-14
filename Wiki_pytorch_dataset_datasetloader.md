@@ -5,7 +5,7 @@
 
 ### PytorchのDatasetタイプ
 1. Map-style dataset: `__getitem__`と`__len__`プロトコルを用いたIndex(/Key)方式でデータをサンプルする.
-2. Iterable-style dataset: IterableDatasetの派生クラス. `__iter__`プロトコルを用いて,データをサンプルする. データへのランダムアクセスのコストが非常に高い場合やランダムアクセスが必要ない場合に使用する.
+2. Iterable-style dataset: IterableDatasetの派生クラス. `__iter__`プロトコルを用いて,データをサンプルする. データへのランダムアクセスのコストが非常に高い場合やランダムアクセスが必要ない場合, その場で生成したデータを使用する場合に使う.
 
 ### その他PytorchのDataset系
 + Subset 与えられたデータセットのインデックスのサブセットをとるだけで十分な場合に使用する.
