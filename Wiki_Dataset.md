@@ -13,8 +13,8 @@
 | (1)-ImageNet 22k | (2)-Imagenet | (3) |(4)- | (5)- | (6)- | (7)-約1,400万枚 | (8)- | (9)- | (10)- |
 | (1)- | (2)-MS COCO | (3) |(4)- | (5)- | (6)- | (7)- | (8)- | (9)- | (10)- |
 | (1)80M Tiny Images | (2)- | (3)- | (4)- | (5)- | (6)- | (7)- | (8)2020/6 Suspend official | (9)- | (10)- |
-| (1)-CIFAR-10 | (2)-CIFAR by Uni of Tront | (3)-10classes 32x32RGB | (4)- | (5)- | (6)- | (7)- | (8)- Traditional dataset in CV | (9)- | (10)-https://www.cs.toronto.edu/~kriz/cifar.html |
-| (1)-CIFAR-100 | (2)-CIFAR by Uni of Tront | (3)-100classes 32x32RGB | (4)- | (5)- | (6)- | (7)- | (8)- Traditional dataset in CV | (9)- | (10)-https://www.cs.toronto.edu/~kriz/cifar.html |
+| (1)-CIFAR-10 | (2)-CIFAR (Canadian Institute for Advanced Research) | (3)-10classes 32x32RGB | (4)- | (5)- | (6)- | (7)- | (8)- Traditional dataset in CV | (9)-https://www.cs.toronto.edu/~kriz/cifar.html | (10)- |
+| (1)-CIFAR-100 | (2)-CIFAR | (3)-100classes 32x32RGB | (4)- | (5)- | (6)- | (7)- | (8)- Traditional dataset in CV | (9)-https://www.cs.toronto.edu/~kriz/cifar.html | (10)- |
 | (1)-Mnist | (2)-Mnist | (3)-0-9  64x64Mono | (4)- | (5)- | (6)- | (7)- | (8)- | (9)- | (10)- |
 | (1)- | (2)-Digits | (3)-0-9 8x8Mono | (4)- | (5)- | (6)- | (7)- | (8)- | (9)- | (10)- |
 | (1)-Linnerud | (2)- | (3)-Fitness data of middle man | (4)- | (5)- | (6)- | (7)- | (8)- | (9)- | (10)- |
