@@ -2,7 +2,7 @@
 
 ### 参考
 + torch.nn https://pytorch.org/docs/stable/nn.html
-+ 
++ torch.nn Loss function https://pytorch.org/docs/stable/nn.html#loss-functions
 + 
 
 ### Loss
