@@ -8,7 +8,7 @@
 ### Image Dataset
 | (1)Name | (2)Org. | Features(3) | (4)License | (5)Commertial | (6)Datasize | (7)Contents | (8)Note | (9)Lib URL | (10)Ori URL |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| (1)JFT-300M | (2)ImageNet | (3)- | (4)- | (5)- | (6)2000万クラス, 3億枚 | (7) used to pretrain ViT | (8)- | (9)- | (10)- |
+| (1)-JFT-300M | (2)-ImageNet | (3)- | (4)- | (5)- | (6)-2000万クラス, 3億枚 | (7)-Used to pretrain ViT | (8)- | (9)- | (10)- |
 | (1)-ImageNet 1k | (2)-Imagenet | (3) |(4)- | (5)- | (6)- | (7)-約140万枚 | (8)- | (9)- | (10)- |
 | (1)-ImageNet 22k | (2)-Imagenet | (3) |(4)- | (5)- | (6)- | (7)-約1,400万枚 | (8)- | (9)- | (10)- |
 | (1)- | (2)-MS COCO | (3) |(4)- | (5)- | (6)- | (7)- | (8)- | (9)- | (10)- |
