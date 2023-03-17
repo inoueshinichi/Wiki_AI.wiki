@@ -1,0 +1,49 @@
+### 参考
++ 
++ 
++ 
+
+### ホストPCで使えるデバイスの判別(CPUとGPU)
+```
+# 初期設定
+# GPUが使えるか確認
+device = (torch.device('cuda') if torch.cuda.is_available() else torch.device('cpu'))
+print("使用デバイス: ", device)
+
+# ネットワークがある程度固定であれば、高速化される
+torch.backends.cudnn.benchmark = True
+```
++ CPUしか使えない環境 -> `cpu`
++ GPUが使える環境 -> `cuda`, `cuda:0`, `cuda:1`, ...
+
+### モデルとテンソルの転送
+```
+model = Net().to(device='cuda')
+
+def training_loop(...)
+  for epoch in range(1, 1 + n_epochs):
+    for batch_inputs, batch_labels in dataloader:
+      batch_inputs = batch_inputs.to(device='cuda')
+      batch_labels = batch_labels.to(device='cuda')
+      batch_outputs = model(batch_inputs)
+      batch_loss = loss_fn(batch_outputs, batch_labels)
+      
+      optimizer.zero_grad()
+      batch_loss.backward()
+      optimizer.step()
+   
+      loss_train += (batch_loss.item() / len(dataloader))
+```
+
+### モデルの書き出しと読み込み
++ CPU上のモデルパラメータとGPU上のモデルパラメータの扱いは異なる
++ CPU上のモデルパラメータを書き出す(保存)した場合, 読み込みの際にCPU上のモデルパラメータと見なされる
++ `torch.save`で保存したモデルパラメータがCPUかGPUわからなくなるので, `torch.load`で`map_location=device`と引数を渡すことで, パラメータの自動変換ができる
+```
+# Save
+torch.save(model.state_dict(), 'path/to/weights_of_model.pt`)
+
+# Load
+loaded_model = Net().to(device=device) # CPU or GPU
+loaded_model.load_state_dict(torch.load('path/to/weights_of_model.pt', map_location=device)) # CPU or GPU
+```
