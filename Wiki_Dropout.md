@@ -23,13 +23,25 @@
 | 3Dim Dropput | `nn.Dropout3d` 入力が3次元. 畳み込みモジュールへの入力前に挿入する. |
 | Alpha Dropout | `nn.AlphaDropout` | 出力を標準化する(平均0.0, 標準偏差1.0)ドロップアウト  |
 | Feature Alpha Dropout | `nn.FeatureAlphaDropout | - |
++ Dropoutモジュールの`train`プロパティで制御する
++ `model.train()`でDropoutモジュールの`train`プロパティON
++ `model.eval()`でDropoutモジュールの`train`プロパティOFF
 
 
 ### 例
 ```
+# モデル定義
 ...
 conv1 = nn.Conv2d(in_channels=3, out_channels=16, kernel_size=3, stride=1, padding=1, dilated=1)
 conv1_dropout = nn.Dropout2d(p=0.4)
 conv2 = nn.Conv2d(in_channels=16, out_channels=32, kernel_size3, stride=1, padding=1, dilated=1)
 ...
+# 訓練ループ
+for epoch
+  for batch
+    model.train()
+    ...
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
 ```
