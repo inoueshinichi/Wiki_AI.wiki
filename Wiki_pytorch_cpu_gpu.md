@@ -20,13 +20,13 @@ torch.backends.cudnn.benchmark = True
 + `.to`を使用することで, dataloaderから取得したテンソルをGPU上に移すことができ, その後はGPU上で自動的に計算が行われる
 + モデルのパラメータも`.to`でGPU上に移す必要がある
 ```
-model = Net().to(device='cuda')
+model = Net().to(device='cuda') # CPU -> GPU
 
 def training_loop(...)
   for epoch in range(1, 1 + n_epochs):
     for batch_inputs, batch_labels in dataloader:
-      batch_inputs = batch_inputs.to(device='cuda')
-      batch_labels = batch_labels.to(device='cuda')
+      batch_inputs = batch_inputs.to(device='cuda') # CPU -> GPU
+      batch_labels = batch_labels.to(device='cuda') # CPU -> GPU
       batch_outputs = model(batch_inputs)
       batch_loss = loss_fn(batch_outputs, batch_labels)
       
@@ -43,9 +43,9 @@ def training_loop(...)
 + `torch.save`で保存したモデルパラメータがCPUかGPUわからなくなるので, `torch.load`で`map_location=device`と引数を渡すことで, パラメータの自動変換ができる
 ```
 # Save
-torch.save(model.state_dict(), 'path/to/weights_of_model.pt`)
+torch.save(model.to(device='cpu').state_dict(), 'path/to/weights_of_model.pt`) # CPU上のモデルパラメータとして保存
 
 # Load
 loaded_model = Net().to(device=device) # CPU or GPU
-loaded_model.load_state_dict(torch.load('path/to/weights_of_model.pt', map_location=device)) # CPU or GPU
+loaded_model.load_state_dict(torch.load('path/to/weights_of_model.pt', map_location=device)) # ホストPCのデバイス(CPU or GPU)に変換してから読み込む
 ```
