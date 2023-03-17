@@ -14,5 +14,6 @@
 
 | Name | Formula | Effect | Note |
 | :-- | :-- | :-- | :-- |
-| L1正則化 | $\|\boldsymbol{W}\|$ | - |
-| L2正則化 | $\|\boldsymbol{W}\|^{2}$ | 重み`w_i`に対する更新値(勾配強度)を`lambda`とするとき, `-2 * lambda * w_i` となる | 一般的にWeight Decayと呼ぶ |
+| L1正則化 | $\|\boldsymbol{W}\|$ | 重み`w_i`の更新値を`lambda`とするとき, `- lambda * w_i`の更新抑制効果が得られる | - |
+| L2正則化 | $\|\boldsymbol{W}\|^{2}$ | 重み`w_i`の更新値を`lambda`とするとき, `-2 * lambda * w_i`の更新抑制効果が得られる | 一般的にWeight Decayと呼ぶ |
+
