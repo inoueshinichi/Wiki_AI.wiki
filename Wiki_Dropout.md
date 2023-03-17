@@ -24,3 +24,12 @@
 | Alpha Dropout | `nn.AlphaDropout` | 出力を標準化する(平均0.0, 標準偏差1.0)ドロップアウト  |
 | Feature Alpha Dropout | `nn.FeatureAlphaDropout | - |
 
+
+### 例
+```
+...
+conv1 = nn.Conv2d(in_channels=3, out_channels=16, kernel_size=3, stride=1, padding=1, dilated=1)
+conv1_dropout = nn.Dropout2d(p=0.4)
+conv2 = nn.Conv2d(in_channels=16, out_channels=32, kernel_size3, stride=1, padding=1, dilated=1)
+...
+```
