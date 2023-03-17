@@ -49,3 +49,4 @@ torch.save(model.to(device='cpu').state_dict(), 'path/to/weights_of_model.pt`) #
 loaded_model = Net().to(device=device) # CPU or GPU
 loaded_model.load_state_dict(torch.load('path/to/weights_of_model.pt', map_location=device)) # ホストPCのデバイス(CPU or GPU)に変換してから読み込む
 ```
++ ベストプラクティスは, CPU上のパラメータで書き出して, GPU上パラメータに変換して読み込む
