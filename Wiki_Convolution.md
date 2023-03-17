@@ -1,5 +1,3 @@
-# List of Convolution
-
 ### 参考
 + 
 + 
