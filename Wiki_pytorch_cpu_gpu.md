@@ -17,6 +17,8 @@ torch.backends.cudnn.benchmark = True
 + GPUが使える環境 -> `cuda`, `cuda:0`, `cuda:1`, ...
 
 ### モデルとテンソルの転送
++ `.to`を使用することで, dataloaderから取得したテンソルをGPU上に移すことができ, その後はGPU上で自動的に計算が行われる
++ モデルのパラメータも`.to`でGPU上に移す必要がある
 ```
 model = Net().to(device='cuda')
 
