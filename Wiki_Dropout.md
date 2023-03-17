@@ -5,7 +5,7 @@
 + Feature Alpha Dropout https://pytorch.org/docs/stable/generated/torch.nn.FeatureAlphaDropout.html#torch.nn.FeatureAlphaDropout
 
 
-### ドロップアウト
+### Dropout
 + 2014年発表
 + Geoff HintonグループとNitish Srivastavaの共薯で発表
 + 学習ループ時にランダムな割合でネットワーク上のニューロンからの出力をゼロにする
@@ -13,7 +13,9 @@
 + 各学習ループで生成されたモデルによる多数決のような効果を得る
 + ネットワークモデルによって生成された特徴量(パラメータ)をかき乱すことによる, データ拡張に近い効果を得る
 + ニューロン出力(非線形活性化関数の出力)と後続の線形モジュールまたは畳み込みモジュールの間に機能を追加する
++ 訓練中のみ有効な機能であり, 本番環境で訓練済みモデルを検証する際は, Dropoutはスキップする or 代入された確率値が`0`と見なして動作する
 
+### ドロップアウトの種類
 | Name | Pytorch | Input Module |
 | :-- | :-- | :-- |
 | 1Dim Dropout | `nn.Dropout` | 入力が1次元 |
