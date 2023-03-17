@@ -44,4 +44,10 @@ for epoch
     optimizer.zero_grad()
     loss.backward()
     optimizer.step()
+    
+    # 検証も行うなら
+    model.eval()
+    ...
+
+ print("Train acc {0:%f}, Val acc {1:%f}".format(train_acc, val_acc))
 ```
