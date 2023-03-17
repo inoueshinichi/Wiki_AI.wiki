@@ -13,4 +13,4 @@
 
 | Name | Formula |
 | :-- | :-- |
-| L1正則化 | $|\vec{\boldsymbld{W}}$ |
+| L1正則化 | $\|\vec{\boldsymbol{W}}\|$ |
