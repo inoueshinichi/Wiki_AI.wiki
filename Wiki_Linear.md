@@ -1,7 +1,8 @@
 ### 参考
-+ 
-+ 
-+
++ identity `x` https://pytorch.org/docs/stable/generated/torch.nn.Identity.html#torch.nn.Identity
++ linear `Wx+b` https://pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear
++ bilinear `yWx+b` https://pytorch.org/docs/stable/generated/torch.nn.Bilinear.html#torch.nn.Bilinear
++ lazylinear 入力xを推論しない https://pytorch.org/docs/stable/generated/torch.nn.LazyLinear.html#torch.nn.LazyLinear
 
 
 ### Linear
