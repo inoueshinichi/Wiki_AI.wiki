@@ -5,7 +5,8 @@
 
 
 ### Linear
-+ 単純な線形変換  $\boldsymbol{W}\boldsymbol{x} + \boldsymbol{b}$  W:[N,M,L], x:[N,L], b:[N,M] (L -> M)
++ 単純な線形変換  $\boldsymbol{W}\boldsymbol{x} + \boldsymbol{b}$ 
++ W:[N,M,L], x:[N,L], b:[N,M] (L -> M)
 + LinearやFC(Full Connection)と呼ばれる
 + ニューラルネットワークモデルの最も基本的なコンポーネント(レイヤー)
 + 密結合
