@@ -16,4 +16,9 @@
 | :-- | :-- | :-- | :-- |
 | L1正則化 | $\|\boldsymbol{W}\|$ | 重み`w_i`の更新値を`lambda`とするとき, `- lambda * w_i`の更新抑制効果が得られる | - |
 | L2正則化 | $\|\boldsymbol{W}\|^{2}$ | 重み`w_i`の更新値を`lambda`とするとき, `-2 * lambda * w_i`の更新抑制効果が得られる | 一般的にWeight Decayと呼ぶ |
++ Pytorchでは, Optimizerの`Weight Decay`オプションを指定することで, L2正則化と同じ処理を実現できる
+
+```
+optimizer = optim.Adam(weight_decay=0.5) # Default: 0.0
+```
 
