@@ -4,8 +4,9 @@
 +
 
 
-### Full Connected Layer
-+ LinearやFCと呼ばれる
+### Linear
++ 単純な線形変換 $ Wx + b $
++ LinearやFC(Full Connection)と呼ばれる
 + ニューラルネットワークモデルの最も基本的なコンポーネント(レイヤー)
 + 密結合
 + パラメータ数が非常に多い
