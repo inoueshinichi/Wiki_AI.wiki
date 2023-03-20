@@ -2,4 +2,7 @@
 + 
 + 
 
+### Pytorchの使用方法
+![Pytorch usecase](https://github.com/inoueshinichi/Wiki_AI/blob/main/images/Pytorch_Usecase.png)
+
 
