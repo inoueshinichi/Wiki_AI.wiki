@@ -10,6 +10,8 @@
 + GoogleのSergey-Loffe氏とChristian-Szegedy氏によって発表
 + バッチ正則化 : 内部共変量シフトの低減によるディープネットワークの訓練高速化
 + Batch Normalization: Accelerating Deep Network Traning by Reducing Internal Covariate Shift
++ 訓練収束のサポートとしてのふるまいが顕著. 
++ 汎化性能を高めるために, 正規化するならWeight Decay(L2ノルム)やDropoutの方が効果的.
 
 ### Layer Normalization
 + 2016年発表
