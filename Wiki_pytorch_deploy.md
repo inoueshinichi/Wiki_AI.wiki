@@ -31,3 +31,30 @@ import onnxruntime-gpu
 onnx_model = onnxruntime.load("path/to/seg_model.onnx") # ?
 ```
 
+### trace関数を使用したJIT化の方法
++ trace関数を使用する前にシリアライズしたいモデルのパラメータの勾配計算を全てOFFにする
++ ダミー入力を作成してシリアライズ時にtrace関数に渡す
+```
+import torch
+
+~~
+
+model = UserModel()
+
+# パラメータの勾配計算をOFFにする
+for p in model.parameters():
+  p.requires_grad_(False)
+
+# ダミー入力の作成
+dummy_input = torch.randn((N,C,H,W), dtype=torch.float32)
+
+# JIT化
+traced_jit_model = torch.jit(model, dummy_input)
+
+# 保存
+torch.jit.save(traced_jit_model, "traced_jit_model.pt")
+
+# 読み込み
+load_model = torch.jit.load("traced_jit_model.pt")
+```
+
