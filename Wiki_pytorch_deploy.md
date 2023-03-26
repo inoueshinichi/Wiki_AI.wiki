@@ -8,6 +8,7 @@
 
 ### Pytorchでのモデル利用方法は4種類
 + (Pytho, C++) x (直接モデル, JIT化モデル)
++ JIT化方法は, `trace`法または`script`法の2種類
 + JIT化モデルはPythonのGILを回避できる
 + PytorchのONNXモデルは実質的にJIT化モデル
 
