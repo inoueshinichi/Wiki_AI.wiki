@@ -50,10 +50,7 @@ onnx_model = onnxruntime.load("path/to/seg_model.onnx") # ?
 + ダミー入力を作成してシリアライズ時にtrace関数に渡す.
 + ダミー入力でトレースしたモデル内経路のみを記憶する.
 ```
-import torch
-
 ~~
-
 model = UserModel()
 
 # パラメータの勾配計算をOFFにする
@@ -64,7 +61,7 @@ for p in model.parameters():
 dummy_input = torch.randn((N,C,H,W), dtype=torch.float32)
 
 # JIT化
-traced_jit_model = torch.jit(model, dummy_input)
+traced_jit_model = torch.jit.trace(model, dummy_input)
 
 # 保存
 torch.jit.save(traced_jit_model, "traced_jit_model.pt")
@@ -77,3 +74,17 @@ load_model = torch.jit.load("traced_jit_model.pt")
 + PythonコードをTorch Script IRにコンパイル.
 + 専用コンパイラがモデルのすべてをJIT化しようとするが, コンパイラが理解できないモデル構成は失敗する.
 + モデルパラメータの勾配計算をOFFにする必要がない.
++ IRスクリプトの中身を見たり, グラフ表現で表示が可能.
+```
+~~
+model = UserModel()
+
+# JIT化
+scripted_jit_model = torch.jit.script(model)
+
+# 保存
+torch.jit.save(scripted_jit_model, "scripted_jit_model.pt")
+
+# 読み込み
+load_model = torch.jit.load("scripted_jit_model.pt")
+```
