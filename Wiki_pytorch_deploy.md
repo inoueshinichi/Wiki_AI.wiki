@@ -99,11 +99,13 @@ load_model = torch.jit.load("traced_jit_model.pt")
 ```
 
 ### 3-2. Python x JIT化モデル (script関数を使用したJIT化の方法)
-+ PythonコードをTorch Script IRにコンパイル.
++ PythonコードをTorch Script IR (Intermidiate Rpresentation)にコンパイル.
++ Torch Scriptは, 静的型付きプログラム.
 + ダミー入力が必要ない.
 + 専用コンパイラがモデルのすべてをJIT化しようとするが, コンパイラが理解できないモデル構成は失敗する. その際, 警告が出る.
 + モデルパラメータの勾配計算をOFFにする必要がない.
-+ IRスクリプトの中身を見たり, グラフ表現で表示が可能.
++ IRスクリプトの中身(scripted_jit_model.code)を見たり, グラフ表現(scripted_jit_model.graph)で表示が可能.
++ TorchScriptプログラムへの変換の際, 自動的に型を推論するが, スクリプト化された関数のテンソルでない型の引数には型を提示する必要がある.
 ```
 ~~
 model = UserModel()
