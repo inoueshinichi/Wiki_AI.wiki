@@ -27,8 +27,13 @@ torch.onnx.export(seg_model, dummy_input, "seg_model.onnx")
 import onnxruntime
 import onnxruntime-gpu
 
-onnx_model = onnxruntime.load("path/to/seg_model.onnx") # ?
+sess = onnxruntime.InferenceSession("seg_model.onnx")
+input_name = sess.get_inputs()[0].name
+pred_onnx = sess.run(None, {input_name: batch})
 ```
++ ONNXのランタイムAPIは, セッションを用いてモデルを定義し, 名前付きの入力セットを指定してrunメソッドを呼び出す.
++ Define and Run (静的グラフで計算を扱う場合と同じ. Tensorflowが採用している方法)
++ Define by Run (動的グラフ: Pytorchが採用している方法)
 
 ### (Python, C++) x (直接モデル, JIT化モデル)
 | 番号 | 言語 | モデルの性質 | 推奨用途 |
