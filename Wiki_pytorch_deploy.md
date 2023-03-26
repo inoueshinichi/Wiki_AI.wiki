@@ -12,12 +12,6 @@
 + JIT化モデルはPythonのGILを回避できる
 + PytorchのONNXモデルは実質的にJIT化モデル = 1種類
 
-### (Python, C++) x (直接モデル, JIT化モデル)
-1. Python x 直接モデル
-2. Python x JIT化モデル
-3. C++ x 直接モデル
-4. C++ x JIT化モデル
-
 ### ONNX(Open Neural Network Exchange) モデル
 + 外部エクスポートされたONNXファイルは, `ONNX Runtime`などのONNXに対応した各種ランタイム環境で実行できる.
 
@@ -36,9 +30,25 @@ import onnxruntime-gpu
 onnx_model = onnxruntime.load("path/to/seg_model.onnx") # ?
 ```
 
-### trace関数を使用したJIT化の方法
-+ trace関数を使用する前にシリアライズしたいモデルのパラメータの勾配計算を全てOFFにする
-+ ダミー入力を作成してシリアライズ時にtrace関数に渡す
+### (Python, C++) x (直接モデル, JIT化モデル)
+| 番号 | 言語 | モデルの性質 | 推奨用途 |
+| :-- | :-- | :-- | :-- |
+| 1 | Python | 直接モデル | Web Server-Client Model |
+| 2 | C++ | 直接モデル | 強いて言えば, OS組み込み. ただし, C++の直接モデルの作成に手間がかかる. |
+| 3 | Python | JIT化モデル | GILを回避したいPython環境 |
+| 4 | C++ | JIT化モデル | 組み込み環境, モバイル環境 |
+
+
+### 1. Python x 直接モデル
+
+### 2. C++ x 直接モデル
+
+### 3-1. Python x JIT化モデル (trace関数を使用したJIT化の方法)
++ trace関数を使用する前にシリアライズしたいモデルのパラメータの勾配計算を全てOFFにする.
++ `torch.no_grad()`コンテキストマネージャ(with)内でtraceしたとしても, `torch.no_grad()`の外部でモデルを実行すると勾配を計算してしまう.
++ `p.requires_grad_(False)`が必要.
++ ダミー入力を作成してシリアライズ時にtrace関数に渡す.
++ ダミー入力でトレースしたモデル内経路のみを記憶する.
 ```
 import torch
 
@@ -63,3 +73,7 @@ torch.jit.save(traced_jit_model, "traced_jit_model.pt")
 load_model = torch.jit.load("traced_jit_model.pt")
 ```
 
+### 3-2. Python x JIT化モデル (script関数を使用したJIT化の方法)
++ PythonコードをTorch Script IRにコンパイル.
++ 専用コンパイラがモデルのすべてをJIT化しようとするが, コンパイラが理解できないモデル構成は失敗する.
++ モデルパラメータの勾配計算をOFFにする必要がない.
