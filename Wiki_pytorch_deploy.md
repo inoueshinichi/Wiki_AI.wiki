@@ -45,13 +45,12 @@ pred_onnx = sess.run(None, {input_name: batch})
 
 ### グッドパターン
 + モデルの作成と学習をPython環境で行う.
-+ モデルはJIT化モデルやONNXモデルにシリアライズする.
++ モデル(学習済みパラメータ込み)は, JIT化モデルやONNXモデルにシリアライズする.
 + 推論環境でシリアライズしたモデルを展開して推論させる.
 + ただし, Python環境以外でモデル推論を行って高速化できる効果は10%以下であることがほとんどである.
 
 ### 1. Python x 直接モデル
 ```
-
 # モデルはPythonプログラムで記述されている
 from nn_model_module import UserModel
 model = UserModel.to(device=device)
