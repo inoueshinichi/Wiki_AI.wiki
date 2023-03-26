@@ -6,12 +6,17 @@
 ### Pytorchの使用方法
 ![Pytorch usecase](https://github.com/inoueshinichi/Wiki_AI/blob/main/images/Pytorch_Usecase.png)
 
-### Pytorchでのモデル利用方法は4種類
-+ (Pytho, C++) x (直接モデル, JIT化モデル)
+### Pytorchでのモデル利用方法 5種類
++ (Python, C++) x (直接モデル, JIT化モデル) = 4種類
 + JIT化方法は, `trace`法または`script`法の2種類
 + JIT化モデルはPythonのGILを回避できる
-+ PytorchのONNXモデルは実質的にJIT化モデル
++ PytorchのONNXモデルは実質的にJIT化モデル = 1種類
 
+### (Python, C++) x (直接モデル, JIT化モデル)
+1. Python x 直接モデル
+2. Python x JIT化モデル
+3. C++ x 直接モデル
+4. C++ x JIT化モデル
 
 ### ONNX(Open Neural Network Exchange) モデル
 + 外部エクスポートされたONNXファイルは, `ONNX Runtime`などのONNXに対応した各種ランタイム環境で実行できる.
