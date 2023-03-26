@@ -47,6 +47,7 @@ pred_onnx = sess.run(None, {input_name: batch})
 + モデルの作成と学習をPython環境で行う.
 + モデルはJIT化モデルやONNXモデルにシリアライズする.
 + 推論環境でシリアライズしたモデルを展開して推論させる.
++ ただし, Python環境以外でモデル推論を行って高速化できる効果は10%以下であることがほとんどである.
 
 ### 1. Python x 直接モデル
 
@@ -60,7 +61,10 @@ pred_onnx = sess.run(None, {input_name: batch})
 + ダミー入力でトレースしたモデル内経路のみを記憶する.
 ```
 ~~
+model_params_dict = torch.load("path/to/model_best_params.state", map_location='cpu')
 model = UserModel()
+model.load_state_dict(model_params_dict['model_state'])
+model.eval()
 
 # パラメータの勾配計算をOFFにする
 for p in model.parameters():
