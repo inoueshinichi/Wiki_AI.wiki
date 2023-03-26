@@ -50,6 +50,22 @@ pred_onnx = sess.run(None, {input_name: batch})
 + ただし, Python環境以外でモデル推論を行って高速化できる効果は10%以下であることがほとんどである.
 
 ### 1. Python x 直接モデル
+```
+
+# モデルはPythonプログラムで記述されている
+from nn_model_module import UserModel
+model = UserModel.to(device=device)
+
+# 学習
+~~
+
+# モデルパラメータの保存(cpu)
+torch.save(model.to(device='cpu').state_dict(), "path/to/model_param_weights.pt")
+
+# モデルパラメータの読み込み(cpu)
+model.load_state_dict(torch.load("path/to/model_param_weights.pt", map_location='cpu'))
+```
+
 
 ### 2. C++ x 直接モデル
 
