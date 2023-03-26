@@ -38,6 +38,10 @@ onnx_model = onnxruntime.load("path/to/seg_model.onnx") # ?
 | 3 | Python | JIT化モデル | GILを回避したいPython環境 |
 | 4 | C++ | JIT化モデル | 組み込み環境, モバイル環境 |
 
+### グッドパターン
++ モデルの作成と学習をPython環境で行う.
++ モデルはJIT化モデルやONNXモデルにシリアライズする.
++ 推論環境でシリアライズしたモデルを展開して推論させる.
 
 ### 1. Python x 直接モデル
 
@@ -87,4 +91,65 @@ torch.jit.save(scripted_jit_model, "scripted_jit_model.pt")
 
 # 読み込み
 load_model = torch.jit.load("scripted_jit_model.pt")
+```
+
+### 4. C++ x JIT化モデル (読み込みと推論のみ)
++ C++環境では, モデルの作成・学習・保存は避ける.
++ JIT化モデルまたはONNXモデルの読み込みと推論に集中する.
+```
+#include "torch/script.h"
+
+#define cimg_use_jpeg;
+
+#include "CImg.h"
+
+using namespace cimg_library;
+
+#include <iostream>
+#include <vector>
+
+int main(int argc, char** argv)
+{
+  if (argc != 4)
+  {
+      std::cerr << "Call as " << argv[0] 
+          << " model.pt input.jpg output.jpg"
+          << std::endl;
+      return 1;
+  }
+
+  // 任意のライブラリで画像データを読み込む(今回はCImg)
+  CImg<float> image(argv[2]);
+  
+  // 画像のリサイズ
+  image = image.resize(227, 227);
+
+  // torch::ArrayRef<T>を間に挟んでtorch::tensorを作成する.
+  // torch::ArrayRef<T>は画像メモリへの参照方法を提供する.
+  auto input_ = torch::tensor(torch::ArrayRef<float>(image.data(), image.size()));
+
+  // torch::tensorの形状変更と[0,1]正規化
+  auto input = input_.reshape({1, 3, image.height(), image.width()}).div_(255); // [0,1]正規化
+
+  // JIT化したネットワークモデルの読み込み
+  auto module = torch::jit::load(argv[1]); // "path/to/model.pt"
+
+  // 入力torch::tensorをすべての型を許容する変数torch::jit::IValueに代入
+  std::vector<torch::jit::IValue> inputs;
+  inputs.push_back(input);
+
+  // モデルによる推論
+  auto output = model.forward(inputs).toTensor();
+  auto output = output_.congiguous().mul_(255); // torch::tensorのメモリは連続していない場合があるので, 連続化 & [0,1] -> [0,255]スケール化
+ 
+  // 出力画像Tensorを画像形式に戻す
+  CImg<float> out_img(output.data_ptr<float>(), 
+                        output.size(2),
+                        output.size(3),
+                        1,
+                        output.size(1));
+   out_img.save(argv[3]);
+
+  return 0;
+}
 ```
