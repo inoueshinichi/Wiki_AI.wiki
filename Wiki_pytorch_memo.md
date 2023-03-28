@@ -13,3 +13,16 @@
 
 ### 結合
 + torch.cat https://pytorch.org/docs/stable/generated/torch.cat.html
+
+### torch.Tensorはデフォルトで`requres_grad=False`
++ https://take-tech-engineer.com/pytorch-requires-grad/
+
+### メモリをコピーして元のTensorと同じ計算グラフ上に展開
++ torch.tensor.clone() 
+
+### メモリを共有して計算グラフから除外
++ torch.tensor.detatch()
+
+### メモリコピーかつ計算グラフから除外
++ torch.tensor.clone().detatch()
+
