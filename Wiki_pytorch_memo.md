@@ -14,6 +14,9 @@
 ### 結合
 + torch.cat https://pytorch.org/docs/stable/generated/torch.cat.html
 
+### 平坦化
++ torch.flatten https://pytorch.org/docs/stable/generated/torch.flatten.html
+
 ### torch.Tensorはデフォルトで`requres_grad=False`
 + https://take-tech-engineer.com/pytorch-requires-grad/
 
