@@ -25,8 +25,8 @@
 + `list`や`dict`に格納してサブモジュールを登録したい場合, `nn.ModuleList`, `nn.ModuleDict`を使う.
 
 ### Parameter
-+ (Warning) nn.Parameterを持つnn.Moduleの派生クラスをprintしてもnn.Parameterは表示されない.
-+ (Note) 直接nn.Parameterをnn.Moduleの派生クラスに記述するのではなく, `nn.ParameterList`や`nn.ParameterDict`でラッピングすること.
++ (Warning) `nn.Parameter`を持つ`nn.Module`の派生クラスをprintしても`nn.Parameter`は表示されない.
++ (Note) 直接`nn.Parameter`を`nn.Module`の派生クラスに記述するのではなく, `nn.ParameterList`や`nn.ParameterDict`でラッピングすること.
 + nn.Parameter https://pytorch.org/docs/stable/generated/torch.nn.parameter.Parameter.html#torch.nn.parameter.Parameter
 + nn.UninitializedParameter https://pytorch.org/docs/stable/generated/torch.nn.parameter.UninitializedParameter.html#torch.nn.parameter.UninitializedParameter
 + nn.UninitializedBuffer https://pytorch.org/docs/stable/generated/torch.nn.parameter.UninitializedBuffer.html#torch.nn.parameter.UninitializedBuffer
