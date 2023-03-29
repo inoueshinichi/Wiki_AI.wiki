@@ -35,8 +35,8 @@
 ### Normalizationの種類
 | (1)Year | (2)Name | (3)Dimension | (4)Feature | (5)Formula | (6)Note |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| (1)-2015 | (2)-Batch Norm | (3)- $(\dot{N},C,\dot{H},\dot{W})$ | (4)- | (5)- | (6)- |
-| (1)-2016 | (2)-Layer Norm | (3)- $(N,\dot{C},\dot{H},\dot{W})$, $(N, \dot{C}, \dot{D}=\dot{H}\dot{W})$ | (4)-データセットの統計量を計算 | (5)- | (6)-サンプル毎の次元数が異なるNLP(自然言語)入力には使えない. 代用としてLayerNormやGroupNormを使う. |
+| (1)-2015 | (2)-Batch Norm | (3)- $(\dot{N},C,\dot{H},\dot{W})$ | (4)-データセットの統計量を計算 | (5)- | (6)-サンプル毎の次元数が異なるNLP(自然言語)入力には使えない. 代用としてLayerNormやGroupNormを使う. |
+| (1)-2016 | (2)-Layer Norm | (3)- $(N,\dot{C},\dot{H},\dot{W})$, $(N, \dot{C}, \dot{D}=\dot{H}\dot{W})$ | (4)-1サンプル内の最終次元に関して統計量を計算. | (5)- | (6)-最終次元は1次元, 2次元, 3次元,... と複数次元にまたがっていてもよい. |
 | (1)- | (2)-Sample Norm | (3)- $(N,C,\dot{H},\dot{W})$ | (4)- | (5)- | (6)- |
 | (1)- | (2)-Group Norm | (3)- $(N,C,\dot{H},\dot{W})$ | (4)- $C->C/G (N,C/G,H,W)$ | (5)- | (6)- |
 
