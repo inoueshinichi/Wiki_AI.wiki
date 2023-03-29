@@ -36,7 +36,7 @@
 | (1)Year | (2)Name | (3)Dimension | (4)Feature | (5)Formula | (6)Note |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | (1)-2015 | (2)-Batch Norm | (3)- $(\dot{N},C,\dot{H},\dot{W})$ | (4)- | (5)- | (6)- |
-| (1)-2016 | (2)-Layer Norm | (3)- $(N,\dot{C},\dot{H},\dot{W})$, $(N, \dot{C}, \dot{D})$ | (4)- | (5)- | (6)- |
+| (1)-2016 | (2)-Layer Norm | (3)- $(N,\dot{C},\dot{H},\dot{W})$, $(N, \dot{C}, \dot{D}=\dot{H},\dot{W})$ | (4)- | (5)- | (6)- |
 | (1)- | (2)-Sample Norm | (3)- $(N,C,\dot{H},\dot{W})$ | (4)- | (5)- | (6)- |
 | (1)- | (2)-Group Norm | (3)- $(N,C,\dot{H},\dot{W})$ | (4)- $C->C/G (N,C/G,H,W)$ | (5)- | (6)- |
 
