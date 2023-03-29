@@ -19,6 +19,8 @@
 ### Layer Normalization
 + 2016年発表
 + Jimmy Lei Ba氏, Jamie Ryan Kiros氏, Geoffrey E. Hinton氏
++ 平均と標準偏差はTensorの最終次元`D`を用いて計算する.
+
 + torch.nn.LayerNorm https://pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html#torch.nn.LayerNorm
 
 ### Sample(Instance) Normalization
@@ -34,7 +36,7 @@
 | (1)Year | (2)Name | (3)Dimension | (4)Feature | (5)Formula | (6)Note |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | (1)-2015 | (2)-Batch Norm | (3)- $(\dot{N},C,\dot{H},\dot{W})$ | (4)- | (5)- | (6)- |
-| (1)-2016 | (2)-Layer Norm | (3)- $(N,\dot{C},\dot{H},\dot{W})$ | (4)- | (5)- | (6)- |
+| (1)-2016 | (2)-Layer Norm | (3)- $(N,\dot{C},\dot{H},\dot{W})$, $(N, \dot{C}, \dot{D})$ | (4)- | (5)- | (6)- |
 | (1)- | (2)-Sample Norm | (3)- $(N,C,\dot{H},\dot{W})$ | (4)- | (5)- | (6)- |
 | (1)- | (2)-Group Norm | (3)- $(N,C,\dot{H},\dot{W})$ | (4)- $C->C/G (N,C/G,H,W)$ | (5)- | (6)- |
 
