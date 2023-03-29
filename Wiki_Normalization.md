@@ -12,25 +12,31 @@
 + Batch Normalization: Accelerating Deep Network Traning by Reducing Internal Covariate Shift
 + 訓練収束のサポートとしてのふるまいが顕著. 
 + 汎化性能を高めるために, 正規化するならWeight Decay(L2ノルム)やDropoutの方が効果的.
++ torch.nn.BatchNorm1d https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html#torch.nn.BatchNorm1d
++ torch.nn.BatchNorm2d https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html#torch.nn.BatchNorm2d
++ torch.nn.BatchNorm3d https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm3d.html#torch.nn.BatchNorm3d
 
 ### Layer Normalization
 + 2016年発表
 + Jimmy Lei Ba氏, Jamie Ryan Kiros氏, Geoffrey E. Hinton氏
++ torch.nn.LayerNorm https://pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html#torch.nn.LayerNorm
 
-### Sample Normalization
-+ 
+### Sample(Instance) Normalization
++ torch.nn.InstanceNorm1d https://pytorch.org/docs/stable/generated/torch.nn.InstanceNorm1d.html#torch.nn.InstanceNorm1d
++ torch.nn.InstanceNorm2d https://pytorch.org/docs/stable/generated/torch.nn.InstanceNorm2d.html#torch.nn.InstanceNorm2d
++ torch.nn.InstanceNorm3d https://pytorch.org/docs/stable/generated/torch.nn.InstanceNorm3d.html#torch.nn.InstanceNorm3d
 
 ### Group Normalization
-+ 
++ torch.nn.GroupNorm https://pytorch.org/docs/stable/generated/torch.nn.GroupNorm.html#torch.nn.GroupNorm
 
 
 ### Normalizationの種類
-| (1)Year | (2)Name | (3)Dimension | (4)Feature | (5)Formula | (6)Commercial | (7)Note | (8)Lib URL | (9)Ori URL |
-| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| (1)- | (2)-Batch Normalization | (3)- $(\dot{N},C,\dot{H},\dot{W})$ | (4)- | (5)- | (6)- | (7)- | (8)- | (9)- |
-| (1)- | (2)-Layer Normalization | (3)- $(N,\dot{C},\dot{H},\dot{W})$ | (4)- | (5)- | (6)- | (7)- | (8)- | (9)- |
-| (1)- | (2)-Sample Normalization | (3)- $(N,C,\dot{H},\dot{W})$ | (4)- | (5)- | (6)- | (7)- | (8)- | (9)- |
-| (1)- | (2)-Group Normalization | (3)- $(N,C,\dot{H},\dot{W})$ | (4)- $C->C/G (N,C/G,H,W)$ | (5)- | (6)- | (7)- | (8)- | (9)- |
+| (1)Year | (2)Name | (3)Dimension | (4)Feature | (5)Formula | (6)Commercial | (7)Note |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| (1)- | (2)-Batch Normalization | (3)- $(\dot{N},C,\dot{H},\dot{W})$ | (4)- | (5)- | (6)- | (7)- |
+| (1)- | (2)-Layer Normalization | (3)- $(N,\dot{C},\dot{H},\dot{W})$ | (4)- | (5)- | (6)- | (7)- |
+| (1)- | (2)-Sample Normalization | (3)- $(N,C,\dot{H},\dot{W})$ | (4)- | (5)- | (6)- | (7)- |
+| (1)- | (2)-Group Normalization | (3)- $(N,C,\dot{H},\dot{W})$ | (4)- $C->C/G (N,C/G,H,W)$ | (5)- | (6)- | (7)- |
 
 
 ### Batch Normalization 詳細
