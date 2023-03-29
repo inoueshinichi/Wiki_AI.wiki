@@ -51,6 +51,8 @@
 | (1)-2017 | (2)-Sample(Instance) Norm | (3)- $(N,C,\dot{H},\dot{W})$ | (4)-指定次元毎に統計量を計算. 平均値と標準偏差は次元Cのベクトル. 基本Affine変換を行わない. | (5)-主に複数次元を持つ時系列データ(次元Cは常に同じ)の正規化に使う. バッチサイズ1のBatchNorm(affine=False)やnormalized_shape=(H,W)のLayerNorm(affine=False)と同じ. |
 | (1)-2018 | (2)-Group Norm num_groups=G, num_channels=C | (3)- $(N,\tilde{C},\dot{H},\dot{W})$ | (4)-指定次元の先頭次元CをG個にグループ化した上で, 以降の次元をまとめた統計量を計算. ただし, 分割数`G`, 先頭次元`C`のとき, `mod(C/G)=0`である必要がある. 平均値と標準偏差は次元C/Gのベクトル. | (5)- |
 
+### Normalization Image
+![various normalization](https://github.com/inoueshinichi/Wiki_AI/blob/main/images/Various_Normalization.png)
 
 ### Batch Normalization 詳細
 
