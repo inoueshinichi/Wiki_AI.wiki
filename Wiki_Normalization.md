@@ -23,8 +23,9 @@
 + 2016年発表
 + Jimmy Lei Ba氏, Jamie Ryan Kiros氏, Geoffrey E. Hinton氏
 + 各データサンプル内の次元だけで統計量を計算する.
-+ 平均値と標準偏差はスカラーの集合で, Tensorの指定次元`(H,W,L,...)`に関する要素を全てまとめて計算する.
-+ 学習パラメータ`γ`,`β`でアフィン変換を行う.
++ 平均値と標準偏差はスカラーで, Tensorの指定次元`(H,W,L,...)`に属する各要素を用いて計算する.
++ 指定次元`(H,W,L,...)`の要素毎にAffine変換を行う. その際, 学習可能スケールパラメータ`γ`と学習可能シフトパラメータ`β`の形状は指定次元`(H,W,L,...)`と同じになる.
++ pytorchでは`elementwise_affine=True`で, 
 + 主に系列長(トークン数)データによって異なるNLP Taskで使用する.
 + torch.nn.LayerNorm https://pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html#torch.nn.LayerNorm
 
