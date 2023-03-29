@@ -1,5 +1,5 @@
 ### 参考
-+ 
++ Container https://pytorch.org/docs/stable/nn.html#module-torch.nn.utils
 
 ### Module APIとFunctional API
 + Module APIは`torch.nn.Module`クラスを継承してステートフルなネットワークコンポーネントを作る
@@ -20,8 +20,21 @@
 + モデルの量子化の際に, 独自クラスの書き換えが必要
 + モデルを標準出力に記述した際に, ステートレスなコンポーネント情報が省かれてしまう
 
-
-### nn.Moduleへのサブモジュールの登録
+### nn.Moduleへのサブモジュールの登録(Container)
 + nn.Moduleのインスタンスを`list`や`dict`に格納されていない最上位のメンバ変数として親`nn.Module`に入れることで, サブモジュールとして認識される.
 + `list`や`dict`に格納してサブモジュールを登録したい場合, `nn.ModuleList`, `nn.ModuleDict`を使う.
 
+### Parameter
++ (Warning) nn.Parameterを持つnn.Moduleの派生クラスをprintしてもnn.Parameterは表示されない.
++ (Note) 直接nn.Parameterをnn.Moduleの派生クラスに記述するのではなく, `nn.ParameterList`や`nn.ParameterDict`でラッピングすること.
++ nn.Parameter https://pytorch.org/docs/stable/generated/torch.nn.parameter.Parameter.html#torch.nn.parameter.Parameter
++ nn.UninitializedParameter https://pytorch.org/docs/stable/generated/torch.nn.parameter.UninitializedParameter.html#torch.nn.parameter.UninitializedParameter
++ nn.UninitializedBuffer https://pytorch.org/docs/stable/generated/torch.nn.parameter.UninitializedBuffer.html#torch.nn.parameter.UninitializedBuffer
+
+### Container
++ nn.Module https://pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module
++ nn.Sequential https://pytorch.org/docs/stable/generated/torch.nn.Sequential.html#torch.nn.Sequential
++ nn.ModuleList https://pytorch.org/docs/stable/generated/torch.nn.ModuleList.html#torch.nn.ModuleList
++ nn.MuduleDict https://pytorch.org/docs/stable/generated/torch.nn.ModuleDict.html#torch.nn.ModuleDict
++ nn.ParameterList https://pytorch.org/docs/stable/generated/torch.nn.ParameterList.html#torch.nn.ParameterList
++ nn.ParameterDict https://pytorch.org/docs/stable/generated/torch.nn.ParameterDict.html#torch.nn.ParameterDict
