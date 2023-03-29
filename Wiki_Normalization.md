@@ -1,7 +1,7 @@
 ### 参考
 + Batch Norm (2015) https://arxiv.org/abs/1502.03167
 + Layer Norm (2016) https://arxiv.org/abs/1607.06450
-+ Sample Norm ()
++ Sample Norm (2017) https://arxiv.org/abs/1607.08022
 + Gourp Norm (2018) https://arxiv.org/abs/1803.08494
 + Self Norm (2017) https://arxiv.org/abs/1706.02515
 
