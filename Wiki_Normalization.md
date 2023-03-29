@@ -25,6 +25,7 @@
 + torch.nn.LayerNorm https://pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html#torch.nn.LayerNorm
 
 ### Sample(Instance) Normalization
++ 2017年発表
 + ミニバッチの統計量を計算.
 + 平均値と標準偏差はベクトルになる. 
 + torch.nn.InstanceNorm1d https://pytorch.org/docs/stable/generated/torch.nn.InstanceNorm1d.html#torch.nn.InstanceNorm1d
@@ -32,7 +33,9 @@
 + torch.nn.InstanceNorm3d https://pytorch.org/docs/stable/generated/torch.nn.InstanceNorm3d.html#torch.nn.InstanceNorm3d
 
 ### Group Normalization
++ 2018年発表
 + ミニバッチの統計量を計算.
++ Sample Normalizationで統計量を取るために指定する次元軸についてグループ毎に統計量を取る.
 + torch.nn.GroupNorm https://pytorch.org/docs/stable/generated/torch.nn.GroupNorm.html#torch.nn.GroupNorm
 
 
