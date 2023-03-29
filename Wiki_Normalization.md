@@ -12,6 +12,8 @@
 + 訓練収束のサポートとしてのふるまいが顕著. 
 + ミニバッチの統計量を計算.
 + 統計量は次元Cの長さを持つベクトル.
++ 次元C以下の次元に関する要素を全てまとめて統計量を計算する.
++ バッチサイズ=1のとき, InstanceNorm(with Affine=True)と同じになる.
 + 汎化性能を高めるために, 正規化するならWeight Decay(L2ノルム)やDropoutの方が効果的.
 + torch.nn.BatchNorm1d https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html#torch.nn.BatchNorm1d
 + torch.nn.BatchNorm2d https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html#torch.nn.BatchNorm2d
@@ -20,10 +22,10 @@
 ### Layer Normalization
 + 2016年発表
 + Jimmy Lei Ba氏, Jamie Ryan Kiros氏, Geoffrey E. Hinton氏
-+ ミニバッチの統計量を計算.
-+ 統計量は指定した次元の要素毎に計算.
-+ 平均値と標準偏差はスカラーの集合で, Tensorの指定次元`(H,W,L,...)`に渡って要素毎に計算する. 学習パラメータ`γ`,`β`でアフィン変換を行う.
-+ 主に系列長(トークン数)データによって異なるNLP Taskで使用する. ただし, ミニバッチ内のデータ集合の系列長はすべて同じ長さにする?
++ 各データサンプル内の次元だけで統計量を計算する.
++ 平均値と標準偏差はスカラーの集合で, Tensorの指定次元`(H,W,L,...)`に関する要素を全てまとめて計算する.
++ 学習パラメータ`γ`,`β`でアフィン変換を行う.
++ 主に系列長(トークン数)データによって異なるNLP Taskで使用する.
 + torch.nn.LayerNorm https://pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html#torch.nn.LayerNorm
 
 ### Sample(Instance) Normalization
