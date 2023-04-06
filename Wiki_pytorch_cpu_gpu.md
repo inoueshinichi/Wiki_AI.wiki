@@ -16,6 +16,11 @@ torch.backends.cudnn.benchmark = True
 + CPUしか使えない環境 -> `cpu`
 + GPUが使える環境 -> `cuda`, `cuda:0`, `cuda:1`, ...
 
+### GPUデバイスの個数を取得
+```
+device_count = torch.cuda.device_count()
+```
+
 ### モデルとテンソルの転送
 + `.to`を使用することで, dataloaderから取得したテンソルをGPU上に移すことができ, その後はGPU上で自動的に計算が行われる
 + モデルのパラメータも`.to`でGPU上に移す必要がある
