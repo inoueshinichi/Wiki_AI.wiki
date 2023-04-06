@@ -1,7 +1,7 @@
 ### 参考
 + 
 + 
-+ 
++ DistributedDataParallel https://pytorch.org/tutorials/intermediate/ddp_tutorial.html
 
 ### ホストPCで使えるデバイスの判別(CPUとGPU)
 ```
@@ -26,10 +26,21 @@ device_count = torch.cuda.device_count()
 + オプティマイザの指定前にCPUからGPUに転送すること. そうしないと, オプティマイザがCPU上のモデルパラメータを更新してしまう.
 ```
 model = Net().to(device='cuda')
+
+# 訓練に使用するシステム(ホストPC)が2つ以上のGPUを持つ場合, 
+# nn.DataParalellクラスを使用することで, GPU間で作業を分散させ, 
+# 結果を集計し, パラメータ更新の同期を取ることができる.
+# 結果, 訓練スピードが上がる.
+if torch.cuda.device_count() > 1:
+  model = nn.DataParallel(Net()) # モデルのラップ
+model = model.to(device='cuda')
+
 ~~
 optim = torch.optim.SGD(lr=0.001, momentum=0.99)
 ~~~
 ```
++ 分散処理に関して, 1台のホストPCで複数GPUを持つ場合は, `nn.DataParallel`を使用する. 
++ `nn.DistributedDataParallel`は, 2つ以上のGPUあるいはマシン(PC)で作業を分担させる際に使用する. 詳細設定が可能.
 
 ### モデルへの入力テンソルのGPUへの転送
 + `.to`を使用することで, dataloaderから取得したテンソルをCPUメモリからGPUメモリにコピーして, 自動的にGPU上で計算させることができる.
