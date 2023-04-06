@@ -21,12 +21,19 @@ torch.backends.cudnn.benchmark = True
 device_count = torch.cuda.device_count()
 ```
 
-### モデルとテンソルの転送
-+ `.to`を使用することで, dataloaderから取得したテンソルをGPU上に移すことができ, その後はGPU上で自動的に計算が行われる
-+ モデルのパラメータも`.to`でGPU上に移す必要がある
+### モデルパラメータのGPUへの転送
++ `model.to(device)`を使用することで, ネットワークのモデルパラメータをCPUメモリからGPUメモリにコピーすることができる.
++ オプティマイザの指定前にCPUからGPUに転送すること. そうしないと, オプティマイザがCPU上のモデルパラメータを更新してしまう.
 ```
-model = Net().to(device='cuda') # CPU -> GPU
+model = Net().to(device='cuda')
+~~
+optim = torch.optim.SGD(lr=0.001, momentum=0.99)
+~~~
+```
 
+### モデルへの入力テンソルのGPUへの転送
++ `.to`を使用することで, dataloaderから取得したテンソルをCPUメモリからGPUメモリにコピーして, 自動的にGPU上で計算させることができる.
+```
 def training_loop(...)
   for epoch in range(1, 1 + n_epochs):
     for batch_inputs, batch_labels in dataloader:
