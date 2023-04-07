@@ -1,6 +1,6 @@
 ### 参考
 + https://pytorch.org/docs/stable/tensorboard.html
-+ 
++ https://github.com/Gin5050/deep-learning-with-pytorch-ja/blob/main/p2ch11/training.py
 
 ### import
 ```
