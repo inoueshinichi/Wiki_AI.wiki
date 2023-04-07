@@ -23,7 +23,12 @@ from torch.utils.tensorboard import SummaryWriter
 | add_text(tag, text_string, global_step=None, walltime=None) | text_string : (str). |
 | add_graph(model, input_to_model=None, verbose=False, use_strict_trace=True) | model : (torch.nn.Module). input_to_model : (torch.Tensor, list of torch.Tensor). use_strict_trace : keyword argment strict to torch.jit.trace |
 | add_embedding(mat, metadata=None, label_img=None, global_step=None, tag='default', metadata_header=None) | mat : (torch.Tensor, numpy.ndarray), (N,D), 各行が組み込みベクトル. metadata : (list), list of label. each element will be convert to string. label_img : (torch.Tensor), 組み込みベクトルに対応した画像, (N,C,H,W). |
-| add_pr_curve(tag, labels, predictions, global_step=None, num_thresholds=127, weights=None, walltime=None) | `Precision Recall Curve`. labels : (torch.Tensor, numpy.ndarray, string), OneHotVector. precisions : (torch.Tensor, numpy.ndarray, string), \[0,1]. |
+| add_pr_curve(tag, labels, predictions, global_step=None, num_thresholds=127, weights=None, walltime=None) | `Precision Recall Curve`. labels : (torch.Tensor, numpy.ndarray, string), OneHotVector. precisions : (torch.Tensor, numpy.ndarray, string), \[0,1]. num_thresholds : (int) |
+| add_custom_scalars(layout) | Tensorboardで使うチャートを作る. SummaryWriterインスタンスを作る度に1度だけ呼べる. つまり, 訓練ループの前後で1度呼べる. |
+| add_mesh(tag, vertices, colors=None, faces=None, config_dict=None, global_step=None, walltime=None) | メッシュor3Dポイントクラウドを追加する. `Three.js`に基づいて可視化する. vertices : (torch.Tensor), List of (x,y,z) vertices, (B,N,3). colors : (torch.Tensor), (B,N,3), \[0,1](uint8), \[0,1](float). faces : (torch.Tensor), (B,N,3), \[0,N](uint8). |
+| add_hparams(hparams_dict, metric_dict, hparam_domain, discrete=None, run_name=None) | hparams_dict : (dict), metric_dict : (dict), hparam_domain_discrete : Optional[Dict[str, List[Any]]], run_name : (str) |
+| flush() | Flush the event file to disk. |
+| close() | - | 
 
 
 
