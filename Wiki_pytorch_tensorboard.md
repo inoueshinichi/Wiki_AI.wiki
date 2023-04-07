@@ -37,6 +37,11 @@ path/to/tensorboard --logdir `runs/`
 | flush() | Flush the event file to disk. |
 | close() | - | 
 
+### Tensorboardへの出力(例)
+```
+from torch.utils.tensorboard import SummaryWriter
+
+def init_tensor_board_
 
 
 
