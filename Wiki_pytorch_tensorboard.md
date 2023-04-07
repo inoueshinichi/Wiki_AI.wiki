@@ -7,6 +7,13 @@
 from torch.utils.tensorboard import SummaryWriter
 ```
 
+### run
+```
+path/to/tensorboard --logdir `runs/`
+```
+
+### ブラウザで確認する
++ http://localhost:6006 にアクセスしてダッシュボードがみられるようになる.
 
 ### Function
 | Func | Content |
