@@ -41,7 +41,114 @@ path/to/tensorboard --logdir `runs/`
 ```
 from torch.utils.tensorboard import SummaryWriter
 
-def init_tensor_board_
+METRICS_LABEL_NDX=0
+METRICS_PRED_NDX=1
+METRICS_LOSS_NDX=2
+METRICS_SIZE = 3
+
+class TrainingApp:
+
+  def __init__(self):
+    self.epochs = ~
+    self.num_workers = ~ # for DataLoader
+    self.batch_size = ~
+    self.total_training_count = 0
+    self.use_cuda = torch.cuda.is_available()
+    self.device = torch.device("cuda" if self.use_cuda else "cpu")
+    self.train_writer = None
+    self.val_writer = None
+    
+    self.model = self.initialize_model()
+    self.optimizer = self.initialize_optim()
+
+  def initialize_model(self):
+    model = ~ # Any model
+    if self.use_cuda:
+      if torch.cuda.device_count() > 1:
+        model = nn.DataParallel(model) # Wrap for some GPUs on one host pc.
+        model = model.to(self.device) # GPU
+    return model
+
+  def initialize_optim(self):
+    return Adam(self.model.parameters())
+
+  def initialize_train_dataloader(self):
+    pass
+  
+  def initialize_val_dataloader(self):
+    pass
+    
+  def initialize_tensorboard(self, phase: str):
+    log_dir = "path/to/runs/[prefix]/[datetime]"
+    
+    if phase == 'train' and self.train_writer is None:
+      self.train_writer = SummaryWriter(log_dir=log_dir + 'train-class-' + '[suffix]'
+
+    if phase == 'val' and self.val_writer is None:
+      self.val_writer = SummaryWirter(log_dir=log_dir + 'val-class-' + '[suffix]'
+
+  def shutdown_tensorboard(self):
+    if self.train_writer is not None:
+      self.train_writer.flush()
+      self.train_writer.close()
+
+    if self.val_writer is not None:
+      self.val_writer.flush()
+      self.val_writer.close()
+
+  def main_loop(self):
+    train_dataloader = self.initialize_train_dataloader()
+    val_dataloader = self.initialize_val_dataloader()
+
+    self.initialize_tensorboard()
+
+    # Loop
+    for epoch in range(1, epochs + 1):
+      # Train
+      metrics_train_t = self.do_train(epoch, train_dataloader)
+      self.log_metrics(epoch, 'train', metrics_train_t)
+
+      # Validation
+      metrics_val_t = self.do_validation(epoch, val_dataloader)
+      self.log_metrics(epoch, 'val', metrics_val_t)
+
+    self.shutdown_tensorboard()
+
+  def do_train(self, epoch, train_dataloader):
+    self.model.train()
+    metrics_train_gpu = torch.zeros(
+            METRICS_SIZE,
+            len(train_dataloader.dataset),
+            device=self.device,
+    )
+
+    for batch_index, inputs in enumerate(self.train_dataloader):
+      self.optimizer.zero_grad() # clear zero parameters'grad of model
+      loss = self.calculate_loss(batch_index, inputs, metrics_train_gpu)
+      loss.backward() # back propagation
+      self.optimizer.step # update parameters of model
+
+   self.total_train_count += len(self.train_dataloader.dataset)
+
+   return metrics_train_gpu.to('cpu') # GPU -> CPU
+
+  def do_validation(self, epoch, val_dataloader):
+    with torch.no_grad():
+      self.model.eval()
+      metrics_val_gpu = torch.zeros(
+            METRICS_SIZE,
+            len(val_dataloader.dataset),
+            device=self.device
+      )
+
+      for batch_index, inputs in val_dataloader:
+        self.calculate_loss(batch_index, inputs, metrics_val_gpu)
+
+      return metrics_val_gpu.to('cpu')
+
+  
+
+  
 
 
 
