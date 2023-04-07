@@ -18,9 +18,11 @@ from torch.utils.tensorboard import SummaryWriter
 | add_image(tag, img_tensor, global_step=None, walltime=None, dataformats='CHW') | require `pillow`. img_tensor : (torch.Tensor, numpy.ndarray, string), (3,H,W), (1,H,W), (H,W), (H,W,3). |
 | add_images(tag, img_tensor, global_step=None, walltime=None, dataformats='NCHW') | img_tensor : (torch.Tensor, numpy.ndarray, string), (N,3,H,W). |
 | add_figure(tag, figure, global_step=None, close=True, walltime=None) | require `matplotlib`. figure : matplotlib.pyplot.figure. or list of figure. |
-| add_video(tag, vid_tensor, global_step=None, fps=4, walltime=None) | require `moviepy`. vid_tensor : (torch.Tensor), (N,T,C,H,W), [0,255](uint8) or [0,1](float). fps : (float, int) |
-| add_audio(tag, snd_tensor, global_step=None, sample_rate=44100, walltime=None) | snd_tensor : (torch.Tensor), (1,L), [-1,1]. |
-
+| add_video(tag, vid_tensor, global_step=None, fps=4, walltime=None) | require `moviepy`. vid_tensor : (torch.Tensor), (N,T,C,H,W), \[0,255\](uint8) or \[0,1\](float). fps : (float, int) |
+| add_audio(tag, snd_tensor, global_step=None, sample_rate=44100, walltime=None) | snd_tensor : (torch.Tensor), (1,L), \[-1,\1]. |
+| add_text(tag, text_string, global_step=None, walltime=None) | text_string : (str). |
+| add_graph(model, input_to_model=None, verbose=False, use_strict_trace=True) | model : (torch.nn.Module). input_to_model : (torch.Tensor, list of torch.Tensor). use_strict_trace : keyword argment strict to torch.jit.trace |
+| add_embedding(mat, metadata=None, label_img=None, global_step=None, tag='default', metadata_header=None) | mat : (torch.Tensor, numpy.ndarray), (N,D), 各行が組み込みベクトル. metadata : (list), list of label. each element will be convert to string. label_img : (torch.Tensor), 組み込みベクトルに対応した画像. | 
 
 
 
