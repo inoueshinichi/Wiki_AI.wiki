@@ -40,6 +40,15 @@ path/to/tensorboard --logdir `runs/`
 ### Tensorboardへの出力(例)
 ```
 from torch.utils.tensorboard import SummaryWriter
+import torch
+import torch.nn as nn
+from torch.optim import Adam
+from torch.utils.data import DataLoader
+
+from user_dataset import UserDataset
+from user_model import UserModel
+
+import numpy as np
 
 METRICS_LABEL_NDX=0
 METRICS_PRED_NDX=1
