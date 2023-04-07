@@ -67,6 +67,7 @@ class TrainingApp:
     self.device = torch.device("cuda" if self.use_cuda else "cpu")
     self.train_writer = None
     self.val_writer = None
+    self.loss_func = nn.CrossEntropy(reduction='none')
     
     self.model = self.initialize_model()
     self.optimizer = self.initialize_optim()
@@ -221,9 +222,9 @@ class TrainingApp:
             device=self.device,
     )
 
-    for batch_index, inputs in enumerate(self.train_dataloader):
+    for batch_indice, inputs in enumerate(self.train_dataloader):
       self.optimizer.zero_grad() # clear zero parameters'grad of model
-      loss = self.calculate_loss(batch_index, inputs, metrics_train_gpu)
+      loss = self.calculate_loss(batch_indice, train_dataloader.batch_size, inputs, metrics_train_gpu)
       loss.backward() # back propagation
       self.optimizer.step # update parameters of model
 
@@ -239,10 +240,28 @@ class TrainingApp:
             device=self.device
       )
 
-      for batch_index, inputs in val_dataloader:
-        self.calculate_loss(batch_index, inputs, metrics_val_gpu)
+      for batch_indice, inputs in val_dataloader:
+        self.calculate_loss(batch_indice, val_dataloader.batch_size, inputs, metrics_val_gpu)
 
       return metrics_val_gpu.to('cpu')
+
+  def calculate_loss(self, batch_indice, batch_size, batch_inputs, metrics_gpu):
+    input_t, label_t = batch_inputs
+    input_g = input_t.to(self.device, non_blocking=True) # 入力形式に依存
+    label_g = label_t.to(self.device, non_blocking=True) # 教師データの形式に依存
+
+    logits_g, probability_g = self.model(input_g) # モデルの出力形式に依存
+
+    loss_g = self.loss_func(logits_g, label_g[:,1]) # nn.CrossEntropy
+
+    start_index = batch_indice * batch_size # epoch index for start
+    end_index = batch_start_index + label_t.size(0) # 端数があるので`batch_size`を使わない.
+
+    metrics_g[METRICS_LABEL_NDX, start_index:end_index] = label_g[:,1].detach() # データサンプル毎の教師ラベル
+    metrics_g[METRICS_PRED_NDX, start_index:end_index] = probability_g[:,1].detach() # データサンプル毎のモデルの確信度(クラス確率=尤度)
+    metrics_g[METRICS_LOSS_NDX, start_index:end_index] = loss_g.detach() # データサンプル毎の損失関数の値(損失値)
+
+    return loss_g.mean() # バッチ数の平均損失
 ```
   
 
