@@ -50,9 +50,10 @@ class TrainingApp:
 
   def __init__(self):
     self.epochs = ~
-    self.num_workers = ~ # for DataLoader
+    self.num_workers_of_dataloader = ~ # for DataLoader
     self.batch_size = ~
     self.total_training_count = 0
+    self.classify_threshold = 0.5
     self.use_cuda = torch.cuda.is_available()
     self.device = torch.device("cuda" if self.use_cuda else "cpu")
     self.train_writer = None
@@ -73,10 +74,33 @@ class TrainingApp:
     return Adam(self.model.parameters())
 
   def initialize_train_dataloader(self):
-    pass
+    train_dataset = ~ # dataset for train
+    batch_size = self.batch_size
+    if self.use_cuda:
+      batch_size *= torch.cuda.device_count()
+
+    train_dataloader = DataLoader(
+                        dataset=train_dataset,
+                        batch_size=batch_size,
+                        num_workers=self.num_workers_of_dataloader,
+                        pin_memory=self.use_cuda)
+
+    return train_dataloader
+
   
   def initialize_val_dataloader(self):
-    pass
+    val_dataset = ~ # dataset for val
+    batch_size = self.batch_size
+    if self.use_cuda:
+      batch_size *= torch.cuda.device_count()
+
+    val_dataloader = DataLoader(
+                        dataset=val_dataset,
+                        batch_size=batch_size,
+                        num_workers=self.num_workers_of_dataloader,
+                        pin_memory=self.use_cuda)
+
+    return val_dataloader
     
   def initialize_tensorboard(self, phase: str):
     log_dir = "path/to/runs/[prefix]/[datetime]"
@@ -114,6 +138,72 @@ class TrainingApp:
 
     self.shutdown_tensorboard()
 
+  def log_metrics(self, epoch, phase, metrics_t):
+    # Neg
+    neg_label_mask = metrics_t[METRICS_LABEL_NDX] <= self.classify_threhold
+    neg_predict_mask = metrics_t[METRICS_PRED_NDX] <= self.classify_threshold
+
+    # Pos
+    pos_label_mask = ~neg_label_mask
+    pos_predict_mask = ~neg_predict_mask
+
+    # Count
+    neg_count = int(neg_label_mask.sum())
+    pos_count = int(pos_label_mask.sum())
+ 
+    # Correct
+    neg_correct = int((neg_label_mask & neg_predict_mask).sum())
+    pos_correct = int((pos_label_mask & pos_predict_mask).sum())
+
+    # Metrics
+    metrics_dict = {}
+    metrics_dict['loss/all'] = metrics_t[METRICS_LOSS_NDX].mean()
+    metrics_dict['loss/neg'] = metrics_t[METRICS_LOSS_NDX, neg_label_mask].mean()
+    metrics_dict['loss/pos'] = metrics_t[METRICS_LOSS_NDX, pos_label_mask].mean()
+    metrics_dict['correct/all'] = (pos_correct + neg_correct) / np.float32(metrics_t.shape[1]) * 100
+    metrics_dict['correct/neg'] = neg_correct / np.float32(neg_count) * 100
+    metrics_dict['correct/pos'] = pos_correct / np.float32(pos_count) * 100
+
+    # Writer
+    writer = None
+    if phase == 'train':
+      writer = self.train_writer
+    else:
+      writer = self.val_writer
+
+    # Add scalar to tensorboard
+    for key, value in metrics_dict.items():
+      writer.add_scalar(key, value, self.total_training_count)
+
+    # Add pr-curve to tensorboard
+    writer.add_pr_curve(
+       'pr',
+        metrics_t[METRICS_LABEL_NDX],
+        metrics_t[METRICS_PRED_NDX],
+        self.totalTrainingSamples_count,
+    )
+
+    # Add histogram to tensorboard
+    bins = [x/50.0 for x in range(51)]
+    neg_hist_mask = neg_label_mask & (metrics_t[METRICS_PRED_NDX] > 0.01)
+    pos_hist_mask = pos_label_mask & (metrics_t[METRICS_PRED_NDX] < 0.99)
+    if neg_hist_mask.any():
+      writer.add_histogram(
+              'is_neg',
+              metrics_t[METRICS_PRED_NDX, neg_hist_mask],
+              self.total_training_count,
+              bins=bins,
+      )
+    if pos_hist_mask.any():
+      writer.add_histogram(
+              'is_pos',
+              metrics_t[METRICS_PRED_NDX, pos_hist_mask],
+              self.total_training_count,
+              bins=bins,
+      )
+
+    
+
   def do_train(self, epoch, train_dataloader):
     self.model.train()
     metrics_train_gpu = torch.zeros(
@@ -128,9 +218,8 @@ class TrainingApp:
       loss.backward() # back propagation
       self.optimizer.step # update parameters of model
 
-   self.total_train_count += len(self.train_dataloader.dataset)
-
-   return metrics_train_gpu.to('cpu') # GPU -> CPU
+    self.total_train_count += len(self.train_dataloader.dataset)
+    return metrics_train_gpu.to('cpu') # GPU -> CPU
 
   def do_validation(self, epoch, val_dataloader):
     with torch.no_grad():
@@ -145,7 +234,7 @@ class TrainingApp:
         self.calculate_loss(batch_index, inputs, metrics_val_gpu)
 
       return metrics_val_gpu.to('cpu')
-
+```
   
 
   
