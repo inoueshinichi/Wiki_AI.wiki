@@ -22,7 +22,9 @@ from torch.utils.tensorboard import SummaryWriter
 | add_audio(tag, snd_tensor, global_step=None, sample_rate=44100, walltime=None) | snd_tensor : (torch.Tensor), (1,L), \[-1,\1]. |
 | add_text(tag, text_string, global_step=None, walltime=None) | text_string : (str). |
 | add_graph(model, input_to_model=None, verbose=False, use_strict_trace=True) | model : (torch.nn.Module). input_to_model : (torch.Tensor, list of torch.Tensor). use_strict_trace : keyword argment strict to torch.jit.trace |
-| add_embedding(mat, metadata=None, label_img=None, global_step=None, tag='default', metadata_header=None) | mat : (torch.Tensor, numpy.ndarray), (N,D), 各行が組み込みベクトル. metadata : (list), list of label. each element will be convert to string. label_img : (torch.Tensor), 組み込みベクトルに対応した画像. | 
+| add_embedding(mat, metadata=None, label_img=None, global_step=None, tag='default', metadata_header=None) | mat : (torch.Tensor, numpy.ndarray), (N,D), 各行が組み込みベクトル. metadata : (list), list of label. each element will be convert to string. label_img : (torch.Tensor), 組み込みベクトルに対応した画像, (N,C,H,W). |
+| add_pr_curve(tag, labels, predictions, global_step=None, num_thresholds=127, weights=None, walltime=None) | `Precision Recall Curve`. labels : (torch.Tensor, numpy.ndarray, string), OneHotVector. precisions : (torch.Tensor, numpy.ndarray, string), \[0,\1]. |
+
 
 
 
