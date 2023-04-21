@@ -1,7 +1,7 @@
 # List of Training Style
 
 ### 参考
-+ 
++ SimCLR https://vissl.ai/
 + 
 + 
 
@@ -18,10 +18,10 @@
 | Fine tuning | No | Yes | Yes | Short | Short | We want use thtraightfull good weights of bottom layer pretrained for acquiring good features (Easy optimization) |
 
 ### Self-Supervised Training (developed)
-| (1)Year | (2)Name | (3)Training Style | (4)Feature | (5)Keyword | (6)Lib URL | (7)Ori URL |
+| (1)Year | (2)Name | (3)Training Style | (4)Feature | (5)Keyword |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| (1)2016 | (2)ジグソーパズル | (3)- | (4)- | (5)- | (6)- | (7)- |
-| (1)2020 | (2)SimCLR | (3)Contrastive Learning | (4)NCE(Noise Contrastive Estimation)Loss | (5)MoCo, SwAV| (6)- | (7)-https://vissl.ai/ | - |
-| (1)2020 | (2)MoCo | (3)Contrastive Learning | (4)- | (5)- | (6)- | (7)- |
-| (1)2021 | (2)SimSiam | (3)Contrastive Learning | (4)- | (5)- | (6)- | (7)- |
-| (1)- | (2)- | (3)- | (4)- | (5)- | (6)- | (7)- |
+| (1)2016 | (2)ジグソーパズル | (3)- | (4)- | (5)- |
+| (1)2020 | (2)SimCLR | (3)Contrastive Learning | (4)NCE(Noise Contrastive Estimation)Loss | (5)MoCo, SwAV |
+| (1)2020 | (2)MoCo | (3)Contrastive Learning | (4)- | (5)- |
+| (1)2021 | (2)SimSiam | (3)Contrastive Learning | (4)- | (5)- |
+| (1)- | (2)- | (3)- | (4)- | (5)- |
