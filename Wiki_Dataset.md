@@ -4,6 +4,8 @@
 + CIFAR-10 https://www.cs.toronto.edu/~kriz/cifar.html
 + CIFAR-100 https://www.cs.toronto.edu/~kriz/cifar.html
 + LyftLevel5 https://www.woven-planet.global/en/woven-alpha/future-automated-driving-applications
++ AMT(Amazon Mechanical Turk) https://www.mturk.com
++ YFCC100M (Yahoo! Flicker Creative Commons 100 Millions) http://www.multimediacommons.org
 
 ### Image Dataset
 | (1)Name | (2)Org. | (3)Features | (4)Note | (5)License | (6)Datasize |
@@ -42,3 +44,7 @@
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | (1)-Lyft Level 5 | (2)-Toyota Woven Planet | (3)- | (4)-自動運転用データセット | (5)- | (6)- |
 | (1)- | (2)- | (3)- | (4)- | (5)- | (6)- |
+
+### アウトソーシングサービス
++ AMT(Amazon Mechanical Turk)
++ CC(Creative Commons)
