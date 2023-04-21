@@ -7,7 +7,7 @@
 
 ### Image Dataset
 | (1)Name | (2)Org. | (3)Features | (4)Note | (5)License | (6)Datasize |
-| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| :-- | :-- | :-- | :-- | :-- | :-- |
 | (1)-JFT-300M | (2)-ImageNet | (3)-2000万クラス, 3億枚 | (4)-ViTの事前学習に使用された | (5)- | (6)- |
 | (1)-ImageNet 1k | (2)-Imagenet | (3)-約140万枚 |(4)- | (5)-FREE | (6)- |
 | (1)-ImageNet 22k | (2)-Imagenet | (3)-約1,400万枚 |(4)- | (5)-FREE | (6)- |
