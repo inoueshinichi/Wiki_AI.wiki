@@ -5,7 +5,8 @@
 + CIFAR-100 https://www.cs.toronto.edu/~kriz/cifar.html
 + LyftLevel5 https://www.woven-planet.global/en/woven-alpha/future-automated-driving-applications
 + AMT(Amazon Mechanical Turk) https://www.mturk.com
-+ YFCC100M (Yahoo! Flicker Creative Commons 100 Millions) http://www.multimediacommons.org
++ YFCC100M https://paperswithcode.com/dataset/yfcc100m
++ YFCC100M (Yahoo! Flickr Creative Commons 100 Millions) http://www.multimediacommons.org
 
 ### Image Dataset
 | (1)Name | (2)Org. | (3)Features | (4)Note | (5)License | (6)Datasize |
