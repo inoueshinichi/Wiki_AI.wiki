@@ -25,7 +25,7 @@
 | (1)-Iris | (2)- | (3)-3 features of setosa, versicolor, virginica | (4)- | (5)-FREE | (6)- |
 | (1)-Boston | (2)- | (3)-Some data about sin in boston area. | (4)- | (5)-FREE | (6)- |
 | (1)-Fasion-Mnist | (2)-Mnist | (3)- | (4)- | (5)-FREE | (6)- |
-| (1)- | (2)- | (3)- | (4)- | (5)- | (6)- |
+| (1)-YFCC100M | (2)-YFCC | (3)- | (4)- | (5)-Creative Commons | (6)-99.2 million photo, 0.8 million video |
 | (1)- | (2)- | (3)- | (4)- | (5)- | (6)- |
 | (1)- | (2)- | (3)- | (4)- | (5)- | (6)- |
 | (1)- | (2)- | (3)- | (4)- | (5)- | (6)- |
