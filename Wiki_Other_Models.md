@@ -1,5 +1,5 @@
 ### 参考
-+ NeRF(Neural Radiance Field)
++ NeRF(Neural Radiance Field) https://www.matthewtancik.com/nerf
 
 ### NeRF (Mildenhall, 2020)
 + 新規視点画像生成.
