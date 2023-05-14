@@ -9,7 +9,15 @@ from torch.utils.tensorboard import SummaryWriter
 
 ### run
 ```
-path/to/tensorboard --logdir `runs/`
+$ tensorboard --logdir `runs/`
+```
+
+### 使用例
+```
+& ls -la path/to/runs/
+```
+```
+$ tensorboard --logdir runs/
 ```
 
 ### ブラウザで確認する
