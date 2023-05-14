@@ -39,229 +39,506 @@ path/to/tensorboard --logdir `runs/`
 
 ### Tensorboardへの出力(例)
 ```
-from torch.utils.tensorboard import SummaryWriter
-import torch
-import torch.nn as nn
-from torch.optim import Adam
-from torch.utils.data import DataLoader
+"""ModLunaTrainingApp
+"""
 
-from user_dataset import UserDataset
-from user_model import UserModel
+import os
+import sys
+
+# os.sepはプラットフォーム固有の区切り文字(Windows: `\`, Unix: `/`)
+module_parent_dir = os.sep.join([os.path.dirname(__file__), '..']) # p2_ct_project
+print("module_parent_dir", module_parent_dir)
+sys.path.append(module_parent_dir)
+
+import argparse
+import datetime
 
 import numpy as np
 
+from torch.utils.tensorboard import SummaryWriter
+
+import torch
+import torch.nn as nn
+from torch.optim import SGD, Adam
+from torch.utils.data import DataLoader
+
+from util.util import enumerateWithEstimate
+from util.logconf import logging
+from p2ch12.mod_dataset_luna import LunaDataset # p2ch12のLunaDatasetクラスを使用する
+from p2ch11.model_luna import LunaModel # モデルはp2ch11のまま
+
+log = logging.getLogger(__name__)
+# log.setLevel(logging.WARN)
+log.setLevel(logging.INFO)
+log.setLevel(logging.DEBUG)
+
+# Used for computeBatchLoss and logMetrics to index into metrics_t/metrics_a
 METRICS_LABEL_NDX=0
 METRICS_PRED_NDX=1
-METRICS_LOSS_NDX=2
-METRICS_SIZE = 3
+METRICS_LOSS_NDX=1
+METRICS_SIZE=3
 
-class TrainingApp:
+class LunaTrainingApp:
 
-  def __init__(self):
-    self.epochs = ~
-    self.num_workers_of_dataloader = ~ # for DataLoader
-    self.batch_size = ~
-    self.total_training_count = 0
-    self.classify_threshold = 0.5
-    self.use_cuda = torch.cuda.is_available()
-    self.device = torch.device("cuda" if self.use_cuda else "cpu")
-    self.train_writer = None
-    self.val_writer = None
-    self.loss_func = nn.CrossEntropy(reduction='none')
-    
-    self.model = self.initialize_model()
-    self.optimizer = self.initialize_optim()
+    def __init__(self, sys_argv=None):
+        if sys_argv is None:
+            sys_argv = sys.argv[1:]
 
-  def initialize_model(self):
-    model = ~ # Any model
-    if self.use_cuda:
-      if torch.cuda.device_count() > 1:
-        model = nn.DataParallel(model) # Wrap for some GPUs on one host pc.
-        model = model.to(self.device) # GPU
-    return model
+        parser = argparse.ArgumentParser()
 
-  def initialize_optim(self):
-    return Adam(self.model.parameters())
+        parser.add_argument('--batch-size',
+            help='Batch size to use for training',
+            default=32,
+            type=int,
+        )
 
-  def initialize_train_dataloader(self):
-    train_dataset = ~ # dataset for train
-    batch_size = self.batch_size
-    if self.use_cuda:
-      batch_size *= torch.cuda.device_count()
+        parser.add_argument('--num-workers',
+            help='Number of worker processes for background data loading',
+            default=8,
+            type=int,
+        )
 
-    train_dataloader = DataLoader(
-                        dataset=train_dataset,
-                        batch_size=batch_size,
-                        num_workers=self.num_workers_of_dataloader,
-                        pin_memory=self.use_cuda)
+        parser.add_argument('--epochs',
+            help='Number of epochs to train for',
+            default=1,
+            type=int,
+        )
 
-    return train_dataloader
+        parser.add_argument('--tb-prefix',
+            default='p2ch12',
+            help="Data prefix to use for Tensorboard run. Defaults to chapter.",
+        )
 
-  
-  def initialize_val_dataloader(self):
-    val_dataset = ~ # dataset for val
-    batch_size = self.batch_size
-    if self.use_cuda:
-      batch_size *= torch.cuda.device_count()
+        parser.add_argument('--balanced',
+            help="Balance the training data to half positive, half negative.",
+            action='store_true',
+            default=False,
+        )
 
-    val_dataloader = DataLoader(
-                        dataset=val_dataset,
-                        batch_size=batch_size,
-                        num_workers=self.num_workers_of_dataloader,
-                        pin_memory=self.use_cuda)
+        # データ拡張
+        # parser.add_argument('--augmented',
+        #     help="Augment the training data.",
+        #     action='store_true',
+        #     default=False,
+        # )
 
-    return val_dataloader
-    
-  def initialize_tensorboard(self, phase: str):
-    log_dir = "path/to/runs/[prefix]/[datetime]"
-    
-    if phase == 'train' and self.train_writer is None:
-      self.train_writer = SummaryWriter(log_dir=log_dir + 'train-class-' + '[suffix]'
+        # parser.add_argument('--augment-flip',
+        #     help="Augment the training data by randomly flipping the data left-right, up-down, and front-back.",
+        #     action='store_true',
+        #     default=False,
+        # )
 
-    if phase == 'val' and self.val_writer is None:
-      self.val_writer = SummaryWirter(log_dir=log_dir + 'val-class-' + '[suffix]'
+        # parser.add_argument('--augment-offset',
+        #     help="Augment the training data by randomly offsetting the data slightly along the X and Y axes.",
+        #     action='store_true',
+        #     default=False,
+        # )
 
-  def shutdown_tensorboard(self):
-    if self.train_writer is not None:
-      self.train_writer.flush()
-      self.train_writer.close()
+        # parser.add_argument('--augment-scale',
+        #     help="Augment the training data by randomly increasing or decreasing the size of the candidate.",
+        #     action='store_true',
+        #     default=False,
+        # )
 
-    if self.val_writer is not None:
-      self.val_writer.flush()
-      self.val_writer.close()
+        # parser.add_argument('--augment-rotate',
+        #     help="Augment the training data by randomly rotating the data around the head-foot axis.",
+        #     action='store_true',
+        #     default=False,
+        # )
 
-  def main_loop(self):
-    train_dataloader = self.initialize_train_dataloader()
-    val_dataloader = self.initialize_val_dataloader()
+        # parser.add_argument('--augment-noise',
+        #     help="Augment the training data by randomly adding noise to the data.",
+        #     action='store_true',
+        #     default=False,
+        # )
 
-    self.initialize_tensorboard()
+        # データセットディレクトリの指定
+        parser.add_argument('--datasetdir',
+            help="Luna dataset directory",
+            default='E:/Luna16'
+        )
 
-    # Loop
-    for epoch in range(1, epochs + 1):
-      # Train
-      metrics_train_t = self.do_train(epoch, train_dataloader)
-      self.log_metrics(epoch, 'train', metrics_train_t)
+        parser.add_argument('comment',
+            help="Comment suffix for Tensorboard run.",
+            nargs='?',
+            default='dlwpt',
+        )
 
-      # Validation
-      metrics_val_t = self.do_validation(epoch, val_dataloader)
-      self.log_metrics(epoch, 'val', metrics_val_t)
+        self.cli_args = parser.parse_args(sys_argv)
+        self.time_str = datetime.datetime.now().strftime('%Y-%m-%d_%H.%M.%S')
 
-    self.shutdown_tensorboard()
+        self.trn_writer = None
+        self.val_writer = None
+        self.totalTrainingSamples_count = 0
 
-  def log_metrics(self, epoch, phase, metrics_t):
-    # Neg
-    neg_label_mask = metrics_t[METRICS_LABEL_NDX] <= self.classify_threhold
-    neg_predict_mask = metrics_t[METRICS_PRED_NDX] <= self.classify_threshold
+        # データ拡張
+        # self.augmentation_dict = {}
+        # if self.cli_args.augmented or self.cli_args.augment_flip:
+        #     self.augmentation_dict['flip'] = True
+        # if self.cli_args.augmented or self.cli_args.augment_offset:
+        #     self.augmentation_dict['offset'] = 0.1
+        # if self.cli_args.augmented or self.cli_args.augment_scale:
+        #     self.augmentation_dict['scale'] = 0.2
+        # if self.cli_args.augmented or self.cli_args.augment_rotate:
+        #     self.augmentation_dict['rotate'] = True
+        # if self.cli_args.augmented or self.cli_args.augment_noise:
+        #     self.augmentation_dict['noise'] = 25.0
 
-    # Pos
-    pos_label_mask = ~neg_label_mask
-    pos_predict_mask = ~neg_predict_mask
+        self.use_cuda = torch.cuda.is_available()
+        self.device = torch.device("cuda" if self.use_cuda else "cpu")
 
-    # Count
-    neg_count = int(neg_label_mask.sum())
-    pos_count = int(pos_label_mask.sum())
- 
-    # Correct
-    neg_correct = int((neg_label_mask & neg_predict_mask).sum())
-    pos_correct = int((pos_label_mask & pos_predict_mask).sum())
+        self.model = self.initModel()
+        self.optimizer = self.initOptimizer()
 
-    # Metrics
-    metrics_dict = {}
-    metrics_dict['loss/all'] = metrics_t[METRICS_LOSS_NDX].mean()
-    metrics_dict['loss/neg'] = metrics_t[METRICS_LOSS_NDX, neg_label_mask].mean()
-    metrics_dict['loss/pos'] = metrics_t[METRICS_LOSS_NDX, pos_label_mask].mean()
-    metrics_dict['correct/all'] = (pos_correct + neg_correct) / np.float32(metrics_t.shape[1]) * 100
-    metrics_dict['correct/neg'] = neg_correct / np.float32(neg_count) * 100
-    metrics_dict['correct/pos'] = pos_correct / np.float32(pos_count) * 100
 
-    # Writer
-    writer = None
-    if phase == 'train':
-      writer = self.train_writer
-    else:
-      writer = self.val_writer
+    def initModel(self):
+        model = LunaModel()
+        if self.use_cuda:
+            log.info("Using CUDA; {} devices.".format(torch.cuda.device_count()))
+            if torch.cuda.device_count() > 1:
+                model = nn.DataParallel(model)
+            model = model.to(self.device)
+        return model
 
-    # Add scalar to tensorboard
-    for key, value in metrics_dict.items():
-      writer.add_scalar(key, value, self.total_training_count)
 
-    # Add pr-curve to tensorboard
-    writer.add_pr_curve(
-       'pr',
-        metrics_t[METRICS_LABEL_NDX],
-        metrics_t[METRICS_PRED_NDX],
-        self.totalTrainingSamples_count,
-    )
+    def initOptimizer(self):
+        return SGD(self.model.parameters(), lr=0.001, momentum=0.99)
+        # return Adam(self.model_parameters())
 
-    # Add histogram to tensorboard
-    bins = [x/50.0 for x in range(51)]
-    neg_hist_mask = neg_label_mask & (metrics_t[METRICS_PRED_NDX] > 0.01)
-    pos_hist_mask = pos_label_mask & (metrics_t[METRICS_PRED_NDX] < 0.99)
-    if neg_hist_mask.any():
-      writer.add_histogram(
-              'is_neg',
-              metrics_t[METRICS_PRED_NDX, neg_hist_mask],
-              self.total_training_count,
-              bins=bins,
-      )
-    if pos_hist_mask.any():
-      writer.add_histogram(
-              'is_pos',
-              metrics_t[METRICS_PRED_NDX, pos_hist_mask],
-              self.total_training_count,
-              bins=bins,
-      )
 
+    def initTrainDl(self):
+        datasetdir = self.cli_args.datasetdir # データセットディレクトリ
+        train_ds = LunaDataset(datasetdir=datasetdir, 
+                               val_stride=0, 
+                               isValSet_bool=False,
+                               ratio_int=int(self.cli_args.balanced),
+                            #    augmentation_dict=self.augmentation_dict,
+        )
+
+        batch_size = self.cli_args.batch_size
+        if self.use_cuda:
+            batch_size *= torch.cuda.device_count()
+        
+        train_dl = DataLoader(
+            dataset=train_ds,
+            batch_size=batch_size,
+            num_workers=self.cli_args.num_workers,
+            pin_memory=self.use_cuda,
+        )
+
+        return train_dl
     
 
-  def do_train(self, epoch, train_dataloader):
-    self.model.train()
-    metrics_train_gpu = torch.zeros(
+    def initValDl(self):
+        datasetdir = self.cli_args.datasetdir # データセットディレクトリ
+        val_ds = LunaDataset(datasetdir=datasetdir,
+                             val_stride=10, 
+                             isValSet_bool=True)
+
+        batch_size = self.cli_args.batch_size
+        if self.use_cuda:
+            batch_size *= torch.cuda.device_count()
+
+        val_dl = DataLoader(
+            dataset=val_ds,
+            batch_size=batch_size,
+            num_workers=self.cli_args.num_workers,
+            pin_memory=self.use_cuda,
+        )
+
+        return val_dl
+    
+
+    def initTensorboardWriters(self):
+        if self.trn_writer is None:
+            log_dir = os.path.join('runs', self.cli_args.tb_prefix, self.time_str)
+
+            self.trn_writer = SummaryWriter(
+                log_dir=log_dir + "-trn_cls-" + self.cli_args.comment
+            )
+
+            self.val_writer = SummaryWriter(
+                log_dir=log_dir + "-val_cls-" + self.cli_args.comment
+            )
+
+
+    def main(self):
+        log.info("Starting {}, {}".format(type(self).__name__, self.cli_args))
+
+        train_dl = self.initTrainDl()
+        val_dl = self.initValDl()
+
+        for epoch_ndx in range(1, self.cli_args.epochs + 1):
+
+            log.info("Epoch {} of {}, {}/{} batches of size {}*{}".format(
+                epoch_ndx,
+                self.cli_args.epochs,
+                len(train_dl),
+                len(val_dl),
+                self.cli_args.batch_size,
+                (torch.cuda.device_count() if self.use_cuda else 1)
+            ))
+
+            trnMetrics_t = self.doTraining(epoch_ndx, train_dl)
+            self.logMetrics(epoch_ndx, 'trn', trnMetrics_t)
+
+            valMetrics_t = self.doValidation(epoch_ndx, val_dl)
+            self.logMetrics(epoch_ndx, 'val', valMetrics_t)
+
+        if hasattr(self, 'trn_writer'):
+            self.trn_writer.close()
+            self.val_writer.close()
+    
+
+    def doTraining(self, epoch_ndx, train_dl):
+        self.model.train()
+
+        # データセットをシャッフル
+        train_dl.dataset.shuffleSamples()
+
+        # 評価指標用にからの配列を初期化
+        trnMetrics_g = torch.zeros(
             METRICS_SIZE,
-            len(train_dataloader.dataset),
+            len(train_dl.dataset),
             device=self.device,
-    )
+        )
 
-    for batch_indice, inputs in enumerate(self.train_dataloader):
-      self.optimizer.zero_grad() # clear zero parameters'grad of model
-      loss = self.calculate_loss(batch_indice, train_dataloader.batch_size, inputs, metrics_train_gpu)
-      loss.backward() # back propagation
-      self.optimizer.step # update parameters of model
+        # 終了時間予測付きのバッチループ作成
+        batch_iter = enumerateWithEstimate(
+            train_dl,
+            "E{} Training".format(epoch_ndx),
+            start_ndx=train_dl.num_workers,
+        )
+        for batch_ndx, batch_tup in batch_iter:
+            # 勾配テンソルを0に初期化
+            self.optimizer.zero_grad()
 
-    self.total_train_count += len(self.train_dataloader.dataset)
-    return metrics_train_gpu.to('cpu') # GPU -> CPU
+            loss_var = self.computeBatchLoss(
+                batch_ndx,
+                batch_tup,
+                train_dl.batch_size,
+                trnMetrics_g
+            )
 
-  def do_validation(self, epoch, val_dataloader):
-    with torch.no_grad():
-      self.model.eval()
-      metrics_val_gpu = torch.zeros(
-            METRICS_SIZE,
-            len(val_dataloader.dataset),
-            device=self.device
-      )
+            # モデルの重みを更新
+            loss_var.backward()
+            self.optimizer.step()
 
-      for batch_indice, inputs in val_dataloader:
-        self.calculate_loss(batch_indice, val_dataloader.batch_size, inputs, metrics_val_gpu)
+            # # This is for adding the model graph to TensorBoard.
+            # if epoch_ndx == 1 and batch_ndx == 0:
+            #     with torch.no_grad():
+            #         model = LunaModel()
+            #         self.trn_writer.add_graph(model, batch_tup[0], verbose=True)
+            #         self.trn_writer.close()
 
-      return metrics_val_gpu.to('cpu')
+        self.totalTrainingSamples_count += len(train_dl.dataset)
 
-  def calculate_loss(self, batch_indice, batch_size, batch_inputs, metrics_gpu):
-    input_t, label_t = batch_inputs
-    input_g = input_t.to(self.device, non_blocking=True) # 入力形式に依存
-    label_g = label_t.to(self.device, non_blocking=True) # 教師データの形式に依存
+        return trnMetrics_g.to('cpu')
+    
 
-    logits_g, probability_g = self.model(input_g) # モデルの出力形式に依存
+    def doValidation(self, epoch_ndx, val_dl):
+        with torch.no_grad():
+            self.model.eval()
+            
+            valMetrics_g = torch.zeros(
+                METRICS_SIZE,
+                len(val_dl.dataset),
+                device=self.device,
+            )
 
-    loss_g = self.loss_func(logits_g, label_g[:,1]) # nn.CrossEntropy
+            batch_iter = enumerateWithEstimate(
+                val_dl,
+                "E{} Validation ".format(epoch_ndx),
+                start_ndx=val_dl.num_workers,
+            )
+            for batch_ndx, batch_tup in batch_iter:
+                self.computeBatchLoss(
+                    batch_ndx,
+                    batch_tup, 
+                    val_dl.batch_size,
+                    valMetrics_g
+                )
 
-    start_index = batch_indice * batch_size # epoch index for start
-    end_index = batch_start_index + label_t.size(0) # 端数があるので`batch_size`を使わない.
+        return valMetrics_g.to('cpu')
+    
 
-    metrics_g[METRICS_LABEL_NDX, start_index:end_index] = label_g[:,1].detach() # データサンプル毎の教師ラベル
-    metrics_g[METRICS_PRED_NDX, start_index:end_index] = probability_g[:,1].detach() # データサンプル毎のモデルの確信度(クラス確率=尤度)
-    metrics_g[METRICS_LOSS_NDX, start_index:end_index] = loss_g.detach() # データサンプル毎の損失関数の値(損失値)
+    def computeBatchLoss(self, batch_ndx, batch_tup, batch_size, metrics_g):
+        input_t, label_t, _series_list, _center_list = batch_tup
 
-    return loss_g.mean() # バッチ数の平均損失
+        input_g = input_t.to(self.device, non_blocking=True)
+        label_g = label_t.to(self.device, non_blocking=True)
+
+        logits_g, probability_g = self.model(input_g)
+
+        # reduction='none'でサンプル毎の損失を計算
+        loss_func = nn.CrossEntropyLoss(reduction='none')
+        loss_g = loss_func(
+            logits_g, 
+            label_g[:, 1],
+        )
+
+        start_ndx = batch_ndx * batch_size
+        end_ndx = start_ndx + label_t.size(0) # ミニバッチ数(端数あり)
+
+        # 勾配を必要とする指標がないのでデタッチして, 計算グラフから切り離す.
+        metrics_g[METRICS_LABEL_NDX, start_ndx:end_ndx] = label_g[:,1].detach()
+        metrics_g[METRICS_PRED_NDX, start_ndx:end_ndx] = probability_g[:,1].detach()
+        metrics_g[METRICS_LOSS_NDX, start_ndx:end_ndx] = loss_g.detach()
+
+        return loss_g.mean() # サンプル毎の損失を1バッチ分に平均化
+    
+
+    def logMetrics(self, 
+                   epoch_ndx, 
+                   mode_str,
+                   metrics_t, 
+                   classificationThreshold=0.5,
+        ):
+
+        self.initTensorboardWriters()
+        log.info("E{} {}".format(epoch_ndx, type(self).__name__))
+
+        negLabel_mask = metrics_t[METRICS_LABEL_NDX] <= classificationThreshold
+        negPred_mask = metrics_t[METRICS_PRED_NDX] <= classificationThreshold
+
+        posLabel_mask = ~negLabel_mask
+        posPred_mask = ~negPred_mask
+
+        # Label count
+        neg_count = int(negLabel_mask.sum())
+        pos_count = int(posLabel_mask.sum())
+
+        # Pred accuracy
+        trueNeg_count = neg_correct = int((negLabel_mask & negPred_mask).sum())
+        truePos_count  = pos_correct = int((posLabel_mask & posPred_mask).sum())
+        falsePos_count = neg_count - neg_correct
+        falseNeg_count = pos_count - pos_correct
+
+        metrics_dict = {}
+        metrics_dict['loss/all'] = metrics_t[METRICS_LOSS_NDX].mean()
+        metrics_dict['loss/neg'] = metrics_t[METRICS_LOSS_NDX, negLabel_mask].mean()
+        metrics_dict['loss/pos'] = metrics_t[METRICS_LOSS_NDX, posLabel_mask].mean()
+
+        metrics_dict['correct/all'] = (pos_correct + neg_correct) / np.float(metrics_t.shape[1]) * 100
+        metrics_dict['correct/neg'] = neg_correct / np.float32(neg_count) * 100
+        metrics_dict['correct/pos'] = pos_correct / np.float32(pos_count) * 100
+
+        # Metrics
+        precision = metrics_dict['pr/precision'] = truePos_count / np.float32(truePos_count + falsePos_count) # TP / (TP + FP)
+        recall = metrics_dict['pr/recall'] = truePos_count / np.floate32(truePos_count + falseNeg_count) # TP / (TP + FN)
+        f1_score = metrics_dict['pr/f1_score'] = 2 * (precision * recall) / (precision + recall)
+
+
+
+        # all
+        log.info(
+            (  "E{} {:8} {loss/all:.4f} loss, "
+             + "{correct/all:-5.1f}% correct, "
+             + "{pr/precision:.4f} precision, "
+             + "{pr/recall:.4f} recall, "
+             + "{pr/f1_score:.4f} f1 score"
+            ).format(
+                epoch_ndx, 
+                mode_str, 
+                **metrics_dict,
+            )
+        ) 
+
+        # neg
+        log.info(
+            ("E{} {:8} {loss/neg:.4f} loss, "
+                 + "{correct/neg:-5.1f}% correct ({neg_correct:} of {neg_count:})"
+            ).format(
+                epoch_ndx,
+                mode_str + '_neg',
+                neg_correct=neg_correct,
+                neg_count=neg_count,
+                **metrics_dict,
+            )
+        )
+
+        # pos
+        log.info(
+            ("E{} {:8} {loss/pos:.4f} loss, "
+                + "{correct/pos:-5.1f}% correct ({pos_correct:} of {pos_count:})"
+            ).format(
+                epoch_ndx,
+                mode_str + '_pos',
+                pos_correct=pos_correct,
+                pos_count=pos_count,
+                **metrics_dict,
+            )
+        )
+
+        writer = getattr(self, mode_str + '_writer')
+
+        # Scalar
+        for key, value in metrics_dict.items():
+            writer.add_scalar(key, value, self.totalTrainingSamples_count)
+
+        # PR_Curve
+        writer.add_pr_curve(
+            'pr',
+            metrics_t[METRICS_LABEL_NDX],
+            metrics_t[METRICS_PRED_NDX],
+            self.totalTrainingSamples_count
+        )
+
+        # Histogram
+        bins = [x / 50.0 for x in range(51)]
+        negHist_mask = negLabel_mask & (metrics_t[METRICS_PRED_NDX] > 0.01)
+        posHist_mask = posLabel_mask & (metrics_t[METRICS_PRED_NDX] < 0.99)
+
+        if negHist_mask.any():
+            writer.add_histogram(
+                'is_neg',
+                metrics_t[METRICS_PRED_NDX, negHist_mask],
+                self.totalTrainingSamples_count,
+                bins=bins,
+            )
+
+        if posHist_mask.any():
+            writer.add_histogram(
+                'is_pos',
+                metrics_t[METRICS_PRED_NDX, posHist_mask],
+                self.totalTrainingSamples_count,
+                bins=bins,
+            )
+
+        # score = 1 \
+        #     + metrics_dict['pr/f1_score'] \
+        #     - metrics_dict['loss/mal'] * 0.01 \
+        #     - metrics_dict['loss/all'] * 0.0001
+        #
+        # return score
+
+    # def logModelMetrics(self, model):
+    #     writer = getattr(self, 'trn_writer')
+    #
+    #     model = getattr(model, 'module', model)
+    #
+    #     for name, param in model.named_parameters():
+    #         if param.requires_grad:
+    #             min_data = float(param.data.min())
+    #             max_data = float(param.data.max())
+    #             max_extent = max(abs(min_data), abs(max_data))
+    #
+    #             # bins = [x/50*max_extent for x in range(-50, 51)]
+    #
+    #             try:
+    #                 writer.add_histogram(
+    #                     name.rsplit('.', 1)[-1] + '/' + name,
+    #                     param.data.cpu().numpy(),
+    #                     # metrics_a[METRICS_PRED_NDX, negHist_mask],
+    #                     self.totalTrainingSamples_count,
+    #                     # bins=bins,
+    #                 )
+    #             except Exception as e:
+    #                 log.error([min_data, max_data])
+    #                 raise  
+
+if __name__ == "__main__":
+    LunaTrainingApp().main()
 ```
   
 
