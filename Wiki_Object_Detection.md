@@ -13,7 +13,7 @@
 | (1)- | YoLo v4 | (3)- | (4)- | (5)- | (6)- | (7)- |
 | (1)- | R-CNN | (3)- | (4)- | (5)- | (6)- | (7)- |
 | (1)- | Fast R-CNN | (3)- | (4)- | (5)- | (6)- | (7)- |
-| (1)- | Faster R-CNN | RPN(Region Proposal Network), ROI Pooling(Resion of Interest Pooling) | (4)- | (5)- | (6)- | Called `Bottom Up Attention` |
+| (1)- | Faster R-CNN | RPN(Region Proposal Network)</br> ROI Pooling(Resion of Interest Pooling) | (4)- | (5)- | (6)- | Called `Bottom Up Attention` |
 | - | SSD (SingleShot multibox Detector) | AnchorBoxes, MultiScale FeatureMap, [...]Loss | (4)- | (5)- | (6)- | (7)- | 
 | 2020 | (2)-DETR (DEtection Transformer) | (3)- | (4)- | (5)- | (6)- | (7)- | 
 | (1)- | (2)- | (3)- | (4)- | (5)- | (6)- | (7)- |
