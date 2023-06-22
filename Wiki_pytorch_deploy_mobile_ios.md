@@ -1,6 +1,6 @@
 # Deploy for Mobile iOS
 
-### 参考
+### URL
 + iOS https://pytorch.org/mobile/ios/
 
 
