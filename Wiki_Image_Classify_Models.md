@@ -6,7 +6,7 @@
 + 
 
 ### Image Classify Models 
-| (1)Year | (2)Name | (3)Feature | (4) Base | (5)Ref.Acc | (6)License | (7)Note |
+| Year | Name | Feature | Base | Ref.Acc | License | Note |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | (1) 2014 | (2) GoogleLeNet | (3) Inspection module | (4)- |(5)- | (6)- | (7)- |
 | (1) 2014 | (2) VGGNet | (3) 3x3Cov layers | (4)- | (5)- | (6)- | (7)- |
