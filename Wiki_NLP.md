@@ -13,7 +13,7 @@
 | - | LSTM | 1.Gates<br> 2.Cell Memory | (4)- | (5)- | (6)- | 長いトークンを扱うことが苦手 |
 | - | GRU | Simple Gates | (4)- | (5)- | (6)- | (7)- |
 | - | Seq2Seq-Net | Traslation | (4)- | (5)- | (6)- | (7)- |
-| - | Transformer | 1.Attention<br> 2.Encoder-Decoder | (4)- | (5)- | (6)- | (7)- |
+| - | Transformer | 1.Attention<br> 2.Encoder-Decoder | (4)- | (5)- | (6)- | 1.長いトークンに対応<br> 2.NPLの基本モデルとなった |
 | (1)- | (2)- | (3)- | (4)- | (5)- | (6)- | (7)- |
 
 
