@@ -1,4 +1,4 @@
-# Survey of 3D Models
+# Survey of Models related with 3D
 
 ### 3D Models
 | Name | URL |
