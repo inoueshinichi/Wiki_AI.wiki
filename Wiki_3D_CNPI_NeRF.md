@@ -1,4 +1,4 @@
-### Survey of NeRF
+### Survey of NeRF about NCP(Create New Perspective Image)
 
 ### 参考
 + NeRF(Neural Radiance Field) https://www.matthewtancik.com/nerf
