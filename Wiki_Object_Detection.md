@@ -1,8 +1,9 @@
 # Survey of Object Detection
 
 ### 参考
-+ 
-+ 
++ Yolo 
++ Faster R-CNN
++ SSD https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_Object_Detection_SSD
 + 
 
 
