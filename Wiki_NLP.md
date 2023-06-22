@@ -9,8 +9,8 @@
 ### NLP Models
 | Year | Name | Feature | Base | License | Ref.Acc | Note |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| - | RNN | (3)- | (4)- | (5)- | (6)- | (7)- |
-| - | LSTM | 1.Gates<br> 2.Cell Memory | (4)- | (5)- | (6)- | (7)- |
+| - | RNN | 1.TimeSeriesExpand | (4)- | (5)- | (6)- | 1.勾配消失や勾配爆発が頻発する<br> 2.学習が難しい |
+| - | LSTM | 1.Gates<br> 2.Cell Memory | (4)- | (5)- | (6)- | 長いトークンを扱うことが苦手 |
 | - | GRU | Simple Gates | (4)- | (5)- | (6)- | (7)- |
 | - | Seq2Seq-Net | Traslation | (4)- | (5)- | (6)- | (7)- |
 | - | Transformer | 1.Attention<br> 2.Encoder-Decoder | (4)- | (5)- | (6)- | (7)- |
