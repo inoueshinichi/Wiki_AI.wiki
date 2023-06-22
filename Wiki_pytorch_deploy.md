@@ -22,7 +22,7 @@ dummy_input = torch.randn([N,C,H,W], dtype=torch.float32)
 torch.onnx.export(seg_model, dummy_input, "seg_model.onnx")
 ```
 
-### ONNXのランタイム環境
+### ONNXのランタイム(Python環境)
 ```
 import onnxruntime
 import onnxruntime-gpu
