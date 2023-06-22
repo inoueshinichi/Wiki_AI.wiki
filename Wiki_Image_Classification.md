@@ -3,7 +3,6 @@
 ### 参考
 + MPL-Mixer https://arxiv.org/abs/2015.01601
 + 
-+ 
 
 ### Image Classify Models 
 | Year | Name | Feature | Base | Ref.Acc | License | Note |
