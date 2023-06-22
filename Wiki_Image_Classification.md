@@ -1,4 +1,4 @@
-# List of Image Classify Models
+## About Image Classification
 
 ### 参考
 + MPL-Mixer https://arxiv.org/abs/2015.01601
