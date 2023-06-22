@@ -1,5 +1,12 @@
+# Survey of 3D Models
+
 ### 参考
 + NeRF(Neural Radiance Field) https://www.matthewtancik.com/nerf
+
+### 3D Models
+| Year | Name | Feature | Base | License | Ref.Acc | Note |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | 
+| 2020 | NeRF | 1.新規視点画像生成<br> 2.陰関数表現による微分可能モデル(Neural Radiance Field関数) | (4)- | (5)- | (6)- | (7)- |
 
 ### NeRF (Mildenhall, 2020)
 + 新規視点画像生成.
