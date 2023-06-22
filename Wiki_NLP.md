@@ -8,6 +8,7 @@
 
 ### NLP Models
 | Year | Name | Feature | Base | License | Ref.Acc | Note |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | - | RNN | (3)- | (4)- | (5)- | (6)- | (7)- |
 | - | LSTM | 1.Gates<br> 2.Cell Memory | (4)- | (5)- | (6)- | (7)- |
 | - | GRU | Simple Gates | (4)- | (5)- | (6)- | (7)- |
