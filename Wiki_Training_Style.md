@@ -1,21 +1,19 @@
-# List of Training Style
+# Survey of Training Style
 
-### 参考
+### Link
 + SimCLR https://vissl.ai/
 + 
 + 
 
-### Training sytle
-+ Unspervised training
-+ Supervised training
-+ Self-Supervised training
+### Training style
+| Name | URL |
+| :-- | :-- |
+| Transfer learning (転移学習) とFineTuning | |
+| Semi-Supervised training(半教師あり学習) | |
++ Self-Supervised training(自己教師あり学習 | |
 
-### How do you update weights of nn-model?
-| (1)-Name | (2)-Update backborn model | (3)-Update head layer | (4)-From pretrained model | (5)-Training time | (6)-How amount dataset | (7)-Note |
-| :-- | :-- | :-- | :-- | :-- | :-- | :-- | 
-| Full learning | Yes | Yes | No | Long | Huge | In case of no preparing open free dataset |
-| Transfer learning | Yes | Yes | Yes | Middle | Middle | We want use good weights of bottom layer pretrained for acquiring good features and optimyze　my domain solution (Special optimization) |
-| Fine tuning | No | Yes | Yes | Short | Short | We want use thtraightfull good weights of bottom layer pretrained for acquiring good features (Easy optimization) |
+
+
 
 ### Self-Supervised Training (developed)
 | (1)Year | (2)Name | (3)Training Style | (4)Feature | (5)Keyword |
