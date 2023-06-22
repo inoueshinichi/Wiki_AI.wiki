@@ -1,4 +1,4 @@
-## About Image Classification
+## Survey of Image Classification
 
 ### 参考
 + MPL-Mixer https://arxiv.org/abs/2015.01601
@@ -8,15 +8,15 @@
 ### Image Classify Models 
 | Year | Name | Feature | Base | Ref.Acc | License | Note |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| (1) 2014 | (2) GoogleLeNet | (3) Inspection module | (4)- |(5)- | (6)- | (7)- |
-| (1) 2014 | (2) VGGNet | (3) 3x3Cov layers | (4)- | (5)- | (6)- | (7)- |
-| (1) 2015 | (2) ResNet | (3) Residual module | (4)- | (5)- | (6)- | (7)- |
-| (1) 2019 | (2) EfficientNet | (3)- | (4)- | (5)- | (6)- | (7)- |
-| (1) 2021 | (2) ViT(Vision Transformer) | (3) Attention | (4) Transformer | (5)- | (6)- | (7) 大量データで事前学習が必要 |
-| (1) 2021 | (2) DeiT(Data-efficient image Transformers) | (3) Distillation | (4) ViT | (5)- | (6)- | (7)- |
-| (1) 2021 | (2) MPL-Mixer | (3) Only MPL, Mixer Layer | (4)- | (5)- | (6)- | (7)- |
-| (1) 2021 | (2) Synthesizer | (3)- | (4)- | (5)- | (6)- | (7)- |
-| (1) 2021 | (2) gMLP | (3)- | (4)- | (5)- | (6)- | (7)- |
+| 2014 | GoogleLeNet | Inspection module | - | - | - | - |
+| 2014 | VGGNet | 3x3Cov layers | - | - | - | - |
+| 2015 | ResNet | Residual module | - | - | - | - |
+| 2019 | EfficientNet | - | - | - | - | - |
+| 2021 | ViT(Vision Transformer) | Attention | Transformer-Encoder | - | - | 大量データで事前学習が必要 |
+| 2021 | DeiT(Data-efficient image Transformers) | Distillation | ViT | - | - | - |
+| 2021 | MPL-Mixer | Only MPL, Mixer Layer | - | - | - | - |
+| 2021 | Synthesizer | - | - | - | - | - |
+| 2021 | gMLP | - | - | - | - | - |
 | (1)  | (2)- | (3)- | (4)- | (5)- | (6)- | (7)- |
 | (1)  | (2)- | (3)- | (4)- | (5)- | (6)- | (7)- |
 | (1)  | (2)- | (3)- | (4)- | (5)- | (6)- | (7)- |
