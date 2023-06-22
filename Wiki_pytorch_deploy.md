@@ -1,7 +1,9 @@
 ### 参考
 + ONNXモデル https://onnx.ai/index.html
 + ONNXモデル サポート体制 https://onnx.ai/supported-tools.html
-+ 
++ Mobile https://pytorch.org/mobile/home/
+
+
 
 ### Pytorchの使用方法
 ![Pytorch usecase](https://github.com/inoueshinichi/Wiki_AI/blob/main/images/Pytorch_Usecase.png)
@@ -180,3 +182,8 @@ int main(int argc, char** argv)
   return 0;
 }
 ```
+
+### モバイル環境へのデプロイ
+
++ iOS https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_pytorch_deploy_mobile_ios
++ Android https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_pytorch_deploy_mobile_android
