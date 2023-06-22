@@ -1,7 +1,7 @@
 ## Survey of Image Classification
 
-### 参考
-+ MPL-Mixer https://arxiv.org/abs/2015.01601
+### Link
++ MPL-Mixer https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_Image_Classification_MPL-Mixer
 + 
 
 ### Image Classify Models 
