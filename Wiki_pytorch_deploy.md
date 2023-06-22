@@ -184,6 +184,8 @@ int main(int argc, char** argv)
 ```
 
 ### モバイル環境へのデプロイ
+現在, `PyTorch Mobile`としてPytorchエコシステム内で開発が進行中...  
+しかしながら, ベータ版なので, 下記の各モバイルプラットフォーム毎のデプロイ方法を推奨.  
 
 + iOS https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_pytorch_deploy_mobile_ios
 + Android https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_pytorch_deploy_mobile_android
