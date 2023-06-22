@@ -1,7 +1,7 @@
 # Survey of NPL Models
 
 ### 参考
-+ Attention All you Need https://arxiv.org/abs/1706.03762
++ Attention Is All You Need https://arxiv.org/abs/1706.03762
 + 
 + 
 
