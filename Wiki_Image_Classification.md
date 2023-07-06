@@ -2,7 +2,6 @@
 
 ### Link
 + MPL-Mixer https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_Image_Classification_MPL-Mixer
-+ 
 
 ### Image Classify Models 
 | Year | Name | Feature | Base | Ref.Acc | License | Note |
