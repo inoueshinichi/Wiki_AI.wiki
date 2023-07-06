@@ -31,12 +31,12 @@
 ### 大サイズ
 | Name | Org. | Features | Annotation | Note | License | DataSize |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| JFT-300M | ImageNet | 2000万クラス, 3億枚 | ImgCls | ViTの事前学習に使用された | - | - | - |
 | ImageNet 1k | Imagenet | 約140万枚 | ImgCls | - | FREE | - |
 | ImageNet 22k | Imagenet | 約1,400万枚 | ImgCls | - | FREE | - |
 | MS COCO 2014 | MS COCO | trn,val,test | ImgCls,Keypoints,Segmentation,BBox,Caption | - | - | - |
 | MS COCO 2015 | MS COCO | only test | ImgCls,Keypoints,Segmentation,BBox,Caption | - | - | - |
 | MS COCO 2017 | MS COCO | trn,val,test | ImgCls,Keypoints,Segmentation,BBox,Caption,Stuff,Panoptic | - | - | - |
+| JFT-300M | ImageNet | 2000万クラス, 3億枚 | ImgCls | ViTの事前学習に使用された | - | - | - |
 | YFCC100M | YFCC | - | - | - | Creative Commons | (6)-99.2 million photo, 0.8 million video | 
 | (1)- | (2)- | (3)- | (4)- | (5)- | (6)- | (7)- |
 
