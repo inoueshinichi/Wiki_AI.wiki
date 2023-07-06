@@ -4,8 +4,13 @@
 + 
 + 
 
+### Method of linking keypoint of human body
+| Scheme | 説明 |
+| :-- | :-- |
+| top-down (Single-persion) | 前段階で物体検出で対象人物1人を特定する. |
+| bottom-up (Multi-persion) | 画像に写る人物全員を一括対象にする. |
 
-### Image Classify Models 
+### Pose Estimation Models
 | Year | Name | Feature | Base | Ref.Acc | License | Note |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | 2017 | OpenPose | Heatmap, Part Affinity Field, StageModules | - | - | - | - |
