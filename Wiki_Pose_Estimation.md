@@ -13,6 +13,6 @@
 ### Pose Estimation Models
 | Year | Name | Feature | Base | Ref.Acc | License | Note |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| 2017 | OpenPose | Heatmap, Part Affinity Field, StageModules | - | - | - | - |
+| 2017 | OpenPose | Heatmap, Part Affinity Field, StageModules | VGG-19 | - | - | - |
 | 2019 | OpenPose v2 | additional face, hand | - | - | - | - |
 | (1)  | (2)- | (3)- | (4)- | (5)- | (6)- | (7)- |
