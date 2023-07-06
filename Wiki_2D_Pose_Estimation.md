@@ -1,4 +1,4 @@
-# Pose Estimation of human
+# 2D Pose Estimation of human
 
 ## Link
 + OpenPose https://github.com/inoueshinichi/Learn_AI_PoseEstimation/wiki/OpenPose
