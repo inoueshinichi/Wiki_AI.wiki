@@ -2,7 +2,8 @@
 
 ### Link
 + Yolo 
-+ Faster R-CNN 
++ Faster R-CNN https://github.com/inoueshinichi/Learn_AI_ObjectDetection_Task/wiki/Faster-R%E2%80%90CNN
++ Mask R-CNN https://github.com/inoueshinichi/Learn_AI_ObjectDetection_Task/wiki/Mask-R%E2%80%90CNN
 + SSD
 + DETER
 
