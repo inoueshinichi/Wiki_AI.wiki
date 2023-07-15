@@ -3,6 +3,6 @@
 
 ```math
 
-All_Loss = \alpha * Loss1(if output is A) + (1 - \alpha) Loss2(if output is B)
+Loss = \alpha * Loss1_(if output is A) + (1 - \alpha) Loss2_(if output is B)
 
 ```
