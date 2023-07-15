@@ -1,10 +1,10 @@
 # Survey of Object Detection
 
 ### Link
-+ Yolo https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_Object_Detection_Yolo
-+ Faster R-CNN https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_Object_Detection_FasterR-CNN
-+ SSD https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_Object_Detection_SSD
-+ DETER https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_Object_Detection_DETR
++ Yolo 
++ Faster R-CNN 
++ SSD
++ DETER
 
 
 ### Object Detection Model
