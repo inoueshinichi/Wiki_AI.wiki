@@ -1,13 +1,13 @@
 # 2D Pose Estimation of human
 
 ## Link
-+ OpenPose https://github.com/inoueshinichi/Learn_AI_PoseEstimation/wiki/OpenPose
++ OpenPose https://github.com/inoueshinichi/Learn_AI_PoseEstimation_Task/wiki/OpenPose
 + 
 
 ### Method of linking keypoint of human body
 | Scheme | 説明 |
 | :-- | :-- |
-| top-down (Single-persion) | 前段階で物体検出で対象人物1人を特定する. |
+| top-down (Single-persion) | 前段階で物体検出で対象人物1人を特定する. Faster R-CNNを用いたregion特徴量を用いる |
 | bottom-up (Multi-persion) | 画像に写る人物全員を一括対象にする. |
 
 ### Pose Estimation Models
