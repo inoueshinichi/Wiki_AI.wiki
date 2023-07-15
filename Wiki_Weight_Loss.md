@@ -3,6 +3,6 @@
 
 ```math
 
-Loss = \alpha * Loss1(if output is A) + (1 - \alpha) Loss2(if output is B)
+Loss = \alpha * Loss1(\because \quad　if \quad　output \quad　is \quad　A) + (1 - \alpha) Loss2(\because \quad　if \quad　output \quad　is \quad　B)
 
 ```
