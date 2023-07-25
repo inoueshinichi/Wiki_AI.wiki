@@ -1,9 +1,9 @@
 # Survey of BackBorn Models for extracting features
 
 ## Backborn Models
-| Year | Name | Usage | Number of parameters |
+| Year | Name | Usage | Number of parameters | URL |
 | :-- | :-- | :-- | :-- |
-| - | VGG19 | Image Feature Extractor | 143,667,240 |
+| - | VGG19 | Image Feature Extractor | 143,667,240 | URL |
 
 
 ## VGG系
