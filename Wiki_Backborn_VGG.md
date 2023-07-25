@@ -11,6 +11,7 @@
 
 
 ## VGG19
++ パラメータ数: 143,667,240
 
 Layers
 | Index | Name | Params |
