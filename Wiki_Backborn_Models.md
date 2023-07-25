@@ -3,7 +3,7 @@
 ## Backborn Models
 | Year | Name | Usage | Number of parameters | URL |
 | :-- | :-- | :-- | :-- | :-- |
-| - | VGG | Image Feature Extractor | 143,667,240 | https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_Backborn_VGG |
+| - | VGG19 | Image Feature Extractor | 143,667,240 | https://github.com/inoueshinichi/Wiki_AI/wiki/Wiki_Backborn_VGG |
 
 
 
