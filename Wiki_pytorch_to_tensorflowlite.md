@@ -7,12 +7,12 @@
 + 実装がしやすい
 + 最新研究モデルのコードはPytorchばかり
 + ハードウェア最適化に難がある
-+ defined and run (動的に計算グラフを作る)
++ define and run (動的に計算グラフを作る)
 
 ## Tensorflow/keras
 + コアはTensorflow
 + 上層にコンビニエンスなkerasラッパー
-+ define by run(事前に計算グラフを作る)
++ define by run (事前に計算グラフを作る)
 + ハードウェア最適化(量子化など)に強みがある
 + 産業、モバイル、エッジ、どれでもいける
 
