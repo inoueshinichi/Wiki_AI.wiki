@@ -1,7 +1,8 @@
 # Pytorchモデル形式をTensorflow-Liteモデル形式に変換する方法
 
 ## 参考
-* https://blog.seishin55.com/entry/2020/06/06/193410?amp=1
++ 変換フローまとめ https://blog.seishin55.com/entry/2020/06/06/193410?amp=1
++ TensorflowLite to CoreML https://developers-jp.googleblog.com/2020/04/tensorflow-lite-core-ml-iphone-ipad.html?m=1
 
 ## Pytorchは研究志向
 + 実装がしやすい
