@@ -10,11 +10,13 @@
 ### 変換表　
 | Framework | Torch | TF | TF Lite | CoreML | MLKit |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| Torch | - | - | - | - | - | - | - |
-| TF | - | - | - | - | - |
-| TF Lite | - | - | - | - | - |
-| CoreML | × | × | - | - | - |
-| MLKit | × | × | - | - | - |
+| Torch | - | ONNX | - | - | - | △ | ◯ |
+| TF | ONNX | - | TF Lite Converter | ◯ | ◯ |
+| TF Lite | (×) | (×) | - | ◯ | ◯ |
+| CoreML | (×) | (×) | (未) | - | (未) |
+| MLKit | (×) | (×) | (未) | (未) | - |
+
+## 各フレームワークのモデルと重みパラメータのファイル形式
 
 ## Torchモデルの変換
 
@@ -39,10 +41,6 @@
 ### TF -> MLKit
 
 ## TF Liteモデルの変換
-
-### TF Lite -> Torch
-
-### TF Lite -> TF
 
 ### TF Lite -> CoreML
 
