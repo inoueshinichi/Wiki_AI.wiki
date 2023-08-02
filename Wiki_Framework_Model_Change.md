@@ -10,7 +10,7 @@
 ### 変換表　
 | Framework | Torch | TF | TF Lite | CoreML | MLKit |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| Torch | - | ONNX | - | - | - | ◯ | ◯ |
+| Torch | - | ONNX | - | - | △ | ◯ |
 | TF | ONNX | - | TF Lite Converter | ◯ | ◯ |
 | TF Lite | (×) | (×) | - | ◯ | ◯ |
 | CoreML | (×) | (×) | (未) | - | (未) |
