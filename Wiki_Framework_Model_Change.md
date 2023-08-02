@@ -23,12 +23,11 @@
 | CoreML | (×) | (×) | (未) | - | (未) |
 | MLKit | (×) | (×) | (未) | (未) | - |
 
-## デプロイ ワークフロー
+## 推奨 デプロイ ワークフロー
 + 現状, モバイル/エッジ用のモデル管理フレームワークには, TFLiteモデルが最適.
-1. Torch(訓練/訓練済み) -[ONNX]-> TFモデル -[TF Lite Converter]-> TF Liteモデル -> CoreML/MLKit
-2. Torch(訓練/訓練済み) -[ONNX]-> CoreML/MLKit
-3. TF(訓練/訓練済み) -[TF Lite Converter]-> TF Liteモデル -> CoreML/MLKit
-4. CreateML(訓練/訓練済み) -> CoreML  ※ only Apple
+1. Torch(訓練/訓練済み) -[ONNX]-> 
+2. TF(訓練/訓練済み) -----------> TFモデル -[TF Lite Converter]-> TF Liteモデル -(モデル最適化)-> CoreML/MLKit
+3. Torch(訓練/訓練済み) -[ONNX]-----------------------------------------------------------> 
 
 ## 各フレームワークのモデルと重みパラメータのファイル形式
 | Framework | Modelファイル | Weightsファイル | Model&Weightsファイル |
