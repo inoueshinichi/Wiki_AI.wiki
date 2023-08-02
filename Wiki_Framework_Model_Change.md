@@ -7,7 +7,7 @@
 | Tensorflow(TF) | > 2.x | ◯ | ◯ | ◯ | 研究/Deploy | Google |
 | Tensorflow Lite(TF Lite) | > 2.x | × | ◯ | ◯ | モバイル/エッジ | Google |
 | CoreML | - | CreateML | ◯ | ◯ | モバイル | Apple |
-| MLKit | - | - | ◯ | - | - | モバイル |Google |
+| MLKit | - | - | ◯ | - | モバイル | Google |
 
 ### 変換表　
 | Framework | Torch | TF | TF Lite | CoreML | MLKit |
