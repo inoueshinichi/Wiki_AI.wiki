@@ -11,6 +11,7 @@
 + Tensorflow Lite: Java、Swift、Objective-C、C++、Python 
 + Tensorflow Lite: Android, iOS, Linux armv7l(e.g. Raspberry Pi 2,3,4, or Raspberry Pi OS 32bit for Zero 2), Linux aarch64（e.g. Debian ARM64 for Raspberry Pi 3,4), Linux x86_64
 + Tensorflow Lite: Microcontrollers https://www.tensorflow.org/lite/microcontrollers?hl=ja
++ Tenworflow Lite Delegate (Accelerator): https://www.tensorflow.org/lite/performance/delegates?hl=ja
 
 ### 変換表　
 | Framework | Torch | TF | TF Lite | CoreML | MLKit |
