@@ -1,11 +1,13 @@
 # DLフレームワーク間のモデル変換に関するメモ
 
 ## 対象フレームワーク
-+ Pytorch(Torch) > 2.x
-+ Tensorflow(TF) > 2.x
-+ Tensorflow Lite(TF Lite) > 2.x
-+ CoreML (Apple)
-+ MLKit (Google)
+| Framework | Version | Training | Inference | 量子化対応 | Inc. |
+| :-- | :-- | :-- | :-- | :-- | :-- | 
+| Pytorch(Torch) | > 2.x | ◯ | ◯ | × | Meta |
+| Tensorflow(TF) | > 2.x | ◯ | ◯ | ◯ | Google |
+| Tensorflow Lite(TF Lite) | > 2.x | × | ◯ | ◯ | Google |
+| CoreML | - | CreateML | ◯ | ◯ | Apple |
+| MLKit | - | - | ◯ | - | - | Google |
 
 ### 変換表　
 | Framework | Torch | TF | TF Lite | CoreML | MLKit |
@@ -15,6 +17,13 @@
 | TF Lite | (×) | (×) | - | ◯ | ◯ |
 | CoreML | (×) | (×) | (未) | - | (未) |
 | MLKit | (×) | (×) | (未) | (未) | - |
+
+### デプロイ ワークフロー
+1. Torch(訓練/訓練済み) -(ONNX)-> TFモデル -> TF Liteモデル -> CoreML/MLKit
+2. Torch(訓練/訓練済み) -(ONNX)-> CoreML/MLKit
+3. TF(訓練/訓練済み) -(TF Lite Converter)-> TF Liteモデル -> CoreML/MLKit
+4. CreateML(訓練/訓練済み) -> CoreML  ※ only Apple
+5.  
 
 ## 各フレームワークのモデルと重みパラメータのファイル形式
 
