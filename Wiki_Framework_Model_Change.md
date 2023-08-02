@@ -32,7 +32,7 @@
 ## 各フレームワークのモデルと重みパラメータのファイル形式
 | Framework | Modelファイル | Weightsファイル | Model&Weightsファイル |
 | :-- | :-- | :-- | :-- |
-| Torch | `*.pth` | `*.pth` | `*.pth` |
+| Torch | `*_model.pth` | `*_weights.pth` | `*.pth` |
 | TF | `` | `` | `` |
 | TF Lite | `` | `` | `*.tflite` |
 | CoreML | `` | `` | `*.mlmodel` |
