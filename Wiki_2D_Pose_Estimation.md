@@ -3,6 +3,7 @@
 ## Link
 + OpenPose https://github.com/inoueshinichi/Learn_AI_PoseEstimation_Task/wiki/OpenPose
 + PoseNet example https://github.com/tensorflow/examples/tree/master/lite/examples/pose_estimation/raspberry_pi
++ PoseNet Python API https://github.com/tensorflow/examples/blob/master/lite/examples/pose_estimation/raspberry_pi/ml/posenet.py
 
 ### Method of linking keypoint of human body
 | Scheme | 説明 |
