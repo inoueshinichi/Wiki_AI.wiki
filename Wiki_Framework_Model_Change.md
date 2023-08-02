@@ -1,13 +1,13 @@
 # DLフレームワーク間のモデル変換に関するメモ
 
 ## 対象フレームワーク
-| Framework | Version | Training | Inference | 量子化対応 | Inc. |
-| :-- | :-- | :-- | :-- | :-- | :-- | 
-| Pytorch(Torch) | > 2.x | ◯ | ◯ | × | Meta |
-| Tensorflow(TF) | > 2.x | ◯ | ◯ | ◯ | Google |
-| Tensorflow Lite(TF Lite) | > 2.x | × | ◯ | ◯ | Google |
-| CoreML | - | CreateML | ◯ | ◯ | Apple |
-| MLKit | - | - | ◯ | - | - | Google |
+| Framework | Version | Training | Inference | 量子化対応 | 用途 |Inc. |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| Pytorch(Torch) | > 2.x | ◯ | ◯ | × | 研究/Deploy | Meta |
+| Tensorflow(TF) | > 2.x | ◯ | ◯ | ◯ | 研究/Deploy | Google |
+| Tensorflow Lite(TF Lite) | > 2.x | × | ◯ | ◯ | モバイル/エッジ | Google |
+| CoreML | - | CreateML | ◯ | ◯ | モバイル | Apple |
+| MLKit | - | - | ◯ | - | - | モバイル |Google |
 
 ### 変換表　
 | Framework | Torch | TF | TF Lite | CoreML | MLKit |
