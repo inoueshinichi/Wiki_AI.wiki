@@ -1,6 +1,6 @@
 ### 参考
-+ 
-+ 
++ 畳み込みと相互相関 https://cvml-expertguide.net/terms/cv/image-filtering/convolution-for-image-filtering/
++ 畳み込みと発展形 https://cvml-expertguide.net/terms/dl/layers/convolution-layer/
 + 
 
 ### Convolutionの特徴
