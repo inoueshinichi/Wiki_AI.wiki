@@ -21,10 +21,12 @@
 ```
 
 ```math
+\begin{align}
 \begin{eqnarray}
     H_{out} &= \lfloor \frac{H_{in} + 2 * padding[0] - dilation[0] * (kernel[0] - 1) - 1}{stride[0]} \rfloor \
     W_{out} &= \lfloor \frac{W_{in} + 2 * padding[1] - dilation[1] * (kernel[1] - 1) - 1}{stride[1]} \rfloor
 \end{eqnarray}
+\end{align}
 ```
 
 
