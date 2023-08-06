@@ -12,6 +12,13 @@
 + 局所性のある特徴量を獲得できる (移動させたカーネルと画像のスカラ積)
 
 
+### カーネル適用後のサイズの計算式
+```math
+    Input  (C_{in},H_{in},W_{in})
+    Output (C_{out},H_{out},W_{out})
+```
+
+
 ### Convolutionの種類
 | (1)Year | (2)Name | (3)Feature | (4)Formula | (5) License | (6) Commercial | (7) Lib URL | (8) Ori URL |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
