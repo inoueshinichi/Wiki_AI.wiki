@@ -14,7 +14,7 @@
 
 ### カーネル適用後のサイズの計算式
 ```math
-    Input  (C_{in},H_{in},W_{in})
+    Input  (C_{in},H_{in},W_{in}) \
     Output (C_{out},H_{out},W_{out})
 ```
 
