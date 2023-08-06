@@ -20,6 +20,12 @@
 \end{eqnarray}
 ```
 
+```math
+\begin{eqnarray}
+    H_{out} &= \floor{\frac{H_{in} + 2 * padding[0] - dilation[0] * (kernel[0] - 1) - 1}{stride[0]}
+\end{eqnarray}
+```
+
 
 ### Convolutionの種類
 | (1)Year | (2)Name | (3)Feature | (4)Formula | (5) License | (6) Commercial | (7) Lib URL | (8) Ori URL |
