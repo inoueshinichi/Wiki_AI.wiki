@@ -34,3 +34,12 @@ input_{情報名} = interpreter.get_input_details()[インデックス][文字�
 output_{情報名} = interpreter.get_output_details()[インデックス][文字列]
 ```
 
+## 計算グラフの実行
+```
+# 入力ノードの入力データを格納
+input_index = interperter.get_input_details()[インデックス]['index']
+interperter.set_tensor(input_index, {numpy配列}) # e.g. (1,H,W,C)
+
+# 実行
+interperter.invoke()
+```
