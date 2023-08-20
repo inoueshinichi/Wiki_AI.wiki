@@ -38,10 +38,10 @@ output_{情報名} = interpreter.get_output_details()[ノードインデック�
 ```
 # 入力ノードの入力データを格納
 input_index = interperter.get_input_details()[ノードインデックス]['index']
-interperter.set_tensor(input_index, input /* e.g. {numpy配列}*/) # e.g. (1,H,W,C)
+interpreter.set_tensor(input_index, input /* e.g. {numpy配列}*/) # e.g. (1,H,W,C)
 
 # 実行
-interperter.invoke()
+interpreter.invoke()
 
 # 出力ノードから計算結果を取得
 output_index = interpreter.get_output_details()[ノードインデックス]['index']
