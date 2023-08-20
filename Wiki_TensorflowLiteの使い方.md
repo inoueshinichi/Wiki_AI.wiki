@@ -28,18 +28,22 @@ interpreter.allocate_tensors()
 ## 計算グラフの各ノードから情報を取得する
 ```
 # 入力ノードの情報を取得
-input_{情報名} = interpreter.get_input_details()[インデックス][文字列]
+input_{情報名} = interpreter.get_input_details()[ノードインデックス][文字列]
 
 # 出力ノードの情報を取得
-output_{情報名} = interpreter.get_output_details()[インデックス][文字列]
+output_{情報名} = interpreter.get_output_details()[ノードインデックス][文字列]
 ```
 
 ## 計算グラフの実行
 ```
 # 入力ノードの入力データを格納
-input_index = interperter.get_input_details()[インデックス]['index']
-interperter.set_tensor(input_index, {numpy配列}) # e.g. (1,H,W,C)
+input_index = interperter.get_input_details()[ノードインデックス]['index']
+interperter.set_tensor(input_index, input /* e.g. {numpy配列}*/) # e.g. (1,H,W,C)
 
 # 実行
 interperter.invoke()
+
+# 出力ノードから計算結果を取得
+output_index = interpreter.get_output_details()[ノードインデックス]['index']
+output /*e.g numpy配列*/ = interpreter.get_tensor(output_index)
 ```
