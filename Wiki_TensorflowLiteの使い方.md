@@ -24,3 +24,13 @@ interperter = Interpreter(model_path={モデルファイルのパス}, num_threa
 # メモリ領域の確保
 interpreter.allocate_tensors()
 ```
+
+## 計算グラフの各ノードから情報を取得する
+```
+# 入力ノードの情報を取得
+input_{情報名} = interpreter.get_input_details()[インデックス][文字列]
+
+# 出力ノードの情報を取得
+output_{情報名} = interpreter.get_output_details()[インデックス][文字列]
+```
+
