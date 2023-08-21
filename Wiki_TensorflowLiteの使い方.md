@@ -1,8 +1,9 @@
 # Tensorflow Lite の使い方の基本
 
 ## 参考
-+
-+
++ google tf examples https://github.com/tensorflow/examples/tree/master
++ google tflite examples (for mobile and edge) https://github.com/tensorflow/examples/tree/master/lite/examples
++ google tflite-support https://github.com/tensorflow/tflite-support
 
 
 ## Tensorflow Lite(TFLite)モジュールの読み込み
