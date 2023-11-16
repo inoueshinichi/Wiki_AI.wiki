@@ -34,6 +34,24 @@
 ```
 <hr>
 
+## Affineノード
+
+### Affineレイヤ
+#### 関数
+```math
+    \boldsymbol{Y} = \boldsymbol{X} \cdot \boldsymbol{W} + \boldsymbol{B}
+```
+
+#### 逆伝搬勾配
+```math
+\begin{eqnarray}
+    \frac{\partial{L}}{\partial{\boldsymbol{X}}} &=& \frac{\partial{L}}{\partial{Y}} \cdot \boldsymbol{W}^T \
+    \frac{\partial{L}}{\partial{\boldsymbol{Y}}} &=& \boldsymbol{X}^T \cdot \frac{\partial{L}}{\partial{Y}}\
+    \frac{\partial{L}}{\partial{\boldsymbol{B}} &=& \sum{\frac{\partial{L}}{\partial{\boldsymbol{Y}}}}
+\end{eqnarray}
+```
+<hr>
+
 ## Activation ノード
 
 ### sigmoidノード
@@ -69,7 +87,7 @@
 y(x) =
 \begin{cases}
 x & (x > 0) \\
-x & (x \leq 0)
+0 & (x \leq 0)
 \end{cases}
 ```
 
