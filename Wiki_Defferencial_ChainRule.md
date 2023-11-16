@@ -1,39 +1,15 @@
 # 関数ノードの微分と連鎖律
 
-## sigmoidノード
+## Operation ノード
 
-### 関数
-```math
-    y(x) = \frac{1}{1 + \exp(-x)}
-```
+### 加算ノード
 
-### 逆伝搬勾配
-```math
-    y'(x)= y(1-y)
-```
-<hr>
-
-## tanhノード
-
-### 関数
-```math
-    y(x) = tanh(x) = \frac{\exp(x) - \exp(-x)}{\exp(x) + \exp(-x)}
-```
-
-### 逆伝搬勾配
-```math
-    y'(x) = 1 - y^{2}
-```
-<hr>
-
-## 加算ノード
-
-### 関数
+#### 関数
 ```math
     z = x + y
 ```
 
-### 逆伝搬勾配
+#### 逆伝搬勾配
 ```math
 \begin{eqnarray}
     \frac{\partial{z}}{\partial{x}} &=& 1 \
@@ -42,14 +18,14 @@
 ```
 <hr>
 
-## 乗算ノード
+### 乗算ノード
 
-### 関数
+#### 関数
 ```math
     z = x*y
 ```
 
-### 逆伝搬勾配
+#### 逆伝搬勾配
 ```math
 \begin{eqnarray}
     \frac{\partial{z}}{\partial{x}} &=& y \
@@ -57,4 +33,34 @@
 \end{eqnarray}
 ```
 <hr>
+
+## Activation ノード
+
+### sigmoidノード
+
+#### 関数
+```math
+    y(x) = \frac{1}{1 + \exp(-x)}
+```
+
+#### 逆伝搬勾配
+```math
+    y'(x)= y(1-y)
+```
+<hr>
+
+### tanhノード
+
+#### 関数
+```math
+    y(x) = tanh(x) = \frac{\exp(x) - \exp(-x)}{\exp(x) + \exp(-x)}
+```
+
+#### 逆伝搬勾配
+```math
+    y'(x) = 1 - y^{2}
+```
+<hr>
+
+
 
