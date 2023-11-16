@@ -64,7 +64,7 @@
 
 #### 逆伝搬勾配
 ```math
-    \frac{L}{a_{k}} = (\frac{1}{S} - \frac{E}{\exp{a_{k}})\exp(a_{k})
+    \frac{L}{a_{k}} = y_{k} - E_{k}
 ```
 <hr>
 
