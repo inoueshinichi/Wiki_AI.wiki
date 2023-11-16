@@ -12,7 +12,7 @@
 
 ## tanh関数
 ```math
-    y(x) = tanh(x) = \frac{\exp{x} - \exp{-x}}{\exp{x} + \exp{-x}}
+    y(x) = tanh(x) = \frac{\exp(x) - \exp(-x)}{\exp(x) + \exp(-x)}
 ```
 
 ### 逆伝搬勾配
