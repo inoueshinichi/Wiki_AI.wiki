@@ -58,7 +58,7 @@
 
 #### 逆伝搬勾配
 ```math
-    \frac{\partial{L}}{\partial{x_{k}^{axis=0}}} = E_{k}
+    \frac{\partial{L}}{\partial{x_{k}}} = E_{k}^{axis=0}
 ```
 <hr>
 
