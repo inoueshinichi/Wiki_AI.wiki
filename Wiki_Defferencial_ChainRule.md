@@ -47,7 +47,7 @@
 \begin{eqnarray}
     \frac{\partial{L}}{\partial{\boldsymbol{X}}} &=& \frac{\partial{L}}{\partial{Y}} \cdot \boldsymbol{W}^T \
     \frac{\partial{L}}{\partial{\boldsymbol{Y}}} &=& \boldsymbol{X}^T \cdot \frac{\partial{L}}{\partial{Y}}\
-    \frac{\partial{L}}{\partial{\boldsymbol{B}} &=& \sum{\frac{\partial{L}}{\partial{\boldsymbol{Y}}}}
+    \frac{\partial{L}}{\partial{\boldsymbol{B}}} &=& \sum_{axis=0} \frac{\partial{L}}{\partial{\boldsymbol{Y}}}
 \end{eqnarray}
 ```
 <hr>
