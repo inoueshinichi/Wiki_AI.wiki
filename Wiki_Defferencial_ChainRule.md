@@ -57,7 +57,7 @@
 
 #### 関数
 ```math
-    y_{k}(a_{k}) = \frac{\exp(a_k)}{\sum_{n}^{i=1} \exp(a_{i})}
+    y_{k}(a_{k}) = \frac{\exp(a_k)}{\sum_{i=1}^{n} \exp(a_{i})}
 ```
 
 #### 逆伝搬勾配
