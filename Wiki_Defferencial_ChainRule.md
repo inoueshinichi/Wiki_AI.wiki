@@ -64,6 +64,21 @@
 
 ## Affineノード
 
+### MatMulノード
+#### 関数
+```math
+    \boldsymbol{Y} = \boldsymbol{X} \cdot \boldsymbol{W}
+```
+
+#### 逆伝搬勾配
+```math
+\begin{eqnarray}
+    \frac{\partial{L}}{\partial{\boldsymbol{X}}} &=& \boldsymbol{E} \cdot \boldsymbol{W}^T \
+    \frac{\partial{L}}{\partial{\boldsymbol{Y}}} &=& \boldsymbol{X}^T \cdot \boldsymbol{E} \
+\end{eqnarray}
+```
+<hr>
+
 ### Affineレイヤ
 #### 関数
 ```math
