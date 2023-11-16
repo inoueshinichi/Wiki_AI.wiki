@@ -52,6 +52,23 @@
 ```
 <hr>
 
+## Softmaxノード
+### Softmaxレイヤ
+
+#### 関数
+```math
+    y_{k}(a_{k}) = \frac{\exp(a_k)}{\sum_{n}^{i=1} \exp(a_{i})}
+```
+
+#### 逆伝搬勾配
+```math
+\begin{eqnarray}
+    \frac{\partial{z}}{\partial{x}} &=& y \
+    \frac{\partial{z}}{\partial{y}} &=& x
+\end{eqnarray}
+```
+<hr>
+
 ## Activation ノード
 
 ### sigmoidノード
