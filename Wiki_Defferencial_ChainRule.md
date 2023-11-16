@@ -1,4 +1,6 @@
 # 関数ノードの微分と連鎖律
++ L : 損失関数
++ E : 対象ノードの下流から逆流してきた誤差
 
 ## Reduceノード
 
@@ -62,10 +64,7 @@
 
 #### 逆伝搬勾配
 ```math
-\begin{eqnarray}
-    \frac{\partial{z}}{\partial{x}} &=& y \
-    \frac{\partial{z}}{\partial{y}} &=& x
-\end{eqnarray}
+    \frac{L}{a_{k}} = (\frac{1}{S} - \frac{E}{\exp{a_{k}})\exp(a_{k})
 ```
 <hr>
 
