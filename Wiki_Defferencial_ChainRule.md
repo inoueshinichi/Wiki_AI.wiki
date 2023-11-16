@@ -1,6 +1,6 @@
 # 関数ノードの微分と連鎖律
 + L : 損失関数
-+ E : 対象ノードの下流から逆流してきた誤差
++ E : 対象ノードの上流から流れてきた誤差
 
 ## Basicノード
 
@@ -46,6 +46,19 @@
 #### 逆伝搬勾配
 ```math
     \frac{\partial{L}}{\partial{x}} = \sum_{k=1}^{N} E_{k}
+```
+<hr>
+
+### Sumノード
+
+#### 関数
+```math
+    \boldsymbol{y} = \sum_{axis=0} \boldsymbol{x}
+```
+
+#### 逆伝搬勾配
+```math
+    \frac{\partial{L}}{\partial{x_{k}^{axis=0}}} = E_{k}
 ```
 <hr>
 
