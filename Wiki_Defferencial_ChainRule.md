@@ -62,5 +62,32 @@
 ```
 <hr>
 
+### ReLUノード
+
+#### 関数
+```math
+y(x) = \left\{
+\begin{array}{ll}
+x & (x > 0) \\
+x & (x \leq 0)
+\end{array}
+\right.
+```
+
+#### 逆伝搬勾配
+```math
+y'(x) = \left\{
+\begin{array}{ll}
+1 & (x > 0) \\
+0 & (x \leq 0)
+\end{array}
+\right.
+```
+<hr>
+
+
+
+
+
 
 
