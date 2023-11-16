@@ -1,6 +1,8 @@
 # 関数ノードの微分と連鎖律
 
-## sigmoid関数ノード
+## sigmoidノード
+
+### 関数
 ```math
     y(x) = \frac{1}{1 + \exp(-x)}
 ```
@@ -9,8 +11,11 @@
 ```math
     y'(x)= y(1-y)
 ```
+<hr>
 
-## tanh関数ノード
+## tanhノード
+
+### 関数
 ```math
     y(x) = tanh(x) = \frac{\exp(x) - \exp(-x)}{\exp(x) + \exp(-x)}
 ```
@@ -19,8 +24,11 @@
 ```math
     y'(x) = 1 - y^{2}
 ```
+<hr>
 
 ## 加算ノード
+
+### 関数
 ```math
     z = x + y
 ```
@@ -32,3 +40,21 @@
     \frac{\partial{z}}{\partial{y}} &=& 1
 \end{eqnarray}
 ```
+<hr>
+
+## 乗算ノード
+
+### 関数
+```math
+    z = x*y
+```
+
+### 逆伝搬勾配
+```math
+\begin{eqnarray}
+    \frac{\partial{z}}{\partial{x}} &=& y \
+    \frac{\partial{z}}{\partial{y}} &=& x
+\end{eqnarray}
+```
+<hr>
+
