@@ -40,7 +40,7 @@
 
 #### 関数
 ```math
-    x -> (x_{k} | k = 1 \cdots N)
+    x \rightarrow (x_{k} | k = 1 \cdots N)
 ```
 
 #### 逆伝搬勾配
