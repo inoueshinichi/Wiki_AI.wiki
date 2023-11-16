@@ -2,7 +2,7 @@
 + L : 損失関数
 + E : 対象ノードの下流から逆流してきた誤差
 
-## Reduceノード
+## Basicノード
 
 ### 加算ノード
 
@@ -36,6 +36,19 @@
 ```
 <hr>
 
+### Repeat(分岐)ノード
+
+#### 関数
+```math
+    x -> (x_{k} | k = 1 \cdots N)
+```
+
+#### 逆伝搬勾配
+```math
+    \frac{\partial{L}}{\partial{x}} = \sum_{k=1}^{N} E_{k}
+```
+<hr>
+
 ## Affineノード
 
 ### Affineレイヤ
@@ -47,9 +60,9 @@
 #### 逆伝搬勾配
 ```math
 \begin{eqnarray}
-    \frac{\partial{L}}{\partial{\boldsymbol{X}}} &=& \frac{\partial{L}}{\partial{Y}} \cdot \boldsymbol{W}^T \
-    \frac{\partial{L}}{\partial{\boldsymbol{Y}}} &=& \boldsymbol{X}^T \cdot \frac{\partial{L}}{\partial{Y}}\
-    \frac{\partial{L}}{\partial{\boldsymbol{B}}} &=& \sum_{axis=0} \frac{\partial{L}}{\partial{\boldsymbol{Y}}}
+    \frac{\partial{L}}{\partial{\boldsymbol{X}}} &=& \boldsymbol{E} \cdot \boldsymbol{W}^T \
+    \frac{\partial{L}}{\partial{\boldsymbol{Y}}} &=& \boldsymbol{X}^T \cdot \boldsymbol{E} \
+    \frac{\partial{L}}{\partial{\boldsymbol{B}}} &=& \sum_{axis=0} \boldsymbol{E}
 \end{eqnarray}
 ```
 <hr>
