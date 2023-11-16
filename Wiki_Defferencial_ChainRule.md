@@ -14,8 +14,8 @@
 #### 逆伝搬勾配
 ```math
 \begin{eqnarray}
-    \frac{\partial{z}}{\partial{x}} &=& 1 \
-    \frac{\partial{z}}{\partial{y}} &=& 1
+    \frac{\partial{L}}{\partial{x}} &=& 1 * E \
+    \frac{\partial{z}}{\partial{y}} &=& 1 * E
 \end{eqnarray}
 ```
 <hr>
@@ -30,8 +30,8 @@
 #### 逆伝搬勾配
 ```math
 \begin{eqnarray}
-    \frac{\partial{z}}{\partial{x}} &=& y \
-    \frac{\partial{z}}{\partial{y}} &=& x
+    \frac{\partial{L}}{\partial{x}} &=& y * E \
+    \frac{\partial{L}}{\partial{y}} &=& x * E
 \end{eqnarray}
 ```
 <hr>
@@ -69,7 +69,20 @@
 <hr>
 
 ## 損失ノード
-### 交差クロスエントロピーレイヤ
+
+### 2乗和誤差
+
+#### 関数
+```math
+    L = \frac{1}{2}\sum_{k} (y_{k} - t_{k})^2
+```
+
+#### 逆伝搬勾配
+```math
+    
+```
+
+### 交差クロスエントロピー誤差
 
 #### 関数
 ```math
