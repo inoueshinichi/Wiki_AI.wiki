@@ -66,22 +66,20 @@
 
 #### 関数
 ```math
-y(x) = \left\{
-\begin{array}{ll}
+y(x) =
+\begin{cases}
 x & (x > 0) \\
 x & (x \leq 0)
-\end{array}
-\right.
+\end{cases}
 ```
 
 #### 逆伝搬勾配
 ```math
-y'(x) = \left\{
-\begin{array}{ll}
+y'(x) = 
+\begin{cases}
 1 & (x > 0) \\
 0 & (x \leq 0)
-\end{array}
-\right.
+\end{cases}
 ```
 <hr>
 
