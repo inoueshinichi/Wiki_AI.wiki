@@ -2,7 +2,7 @@
 
 ## Sigmoid関数
 ```math
-    y(x) = \frac{1}{1 + exp(-x)}
+    y(x) = \frac{1}{1 + \exp(-x)}
 ```
 
 ### 逆伝搬勾配
