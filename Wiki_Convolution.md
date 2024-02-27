@@ -34,3 +34,10 @@
 | Pointwise Conv | 1x1のカーネルで各ピクセルのチャネル方向だけを線形変換 | - |
 | Depthwise Conv | チャネル毎に区切りを入れて線形変換 | - |
 | Group Conv | PointWiseとDepthwiseの組み合わせ. チャネル数Cをグループ層GLで`G=C/GL`. Gが出力チャネル数になる. |
+
+### img2colとcol2img
++ 作成中
+
+## ConvTranspose2d
++ Conv2dが情報の集約担当だとするとConvTranpose2dは情報の拡散担当
+
