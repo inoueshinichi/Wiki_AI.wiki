@@ -40,9 +40,9 @@
 ### Convolutionの派生種
 | Name | Feature | Note |
 | :-- | :-- | :-- |
-| Pointwise Conv | 1x1のカーネルで各ピクセルのチャネル方向だけを線形変換 | - |
-| Depthwise Conv | チャネル毎に区切りを入れて線形変換 | - |
-| Group Conv | PointWiseとDepthwiseの組み合わせ. チャネル数Cをグループ層GLで`G=C/GL`. Gが出力チャネル数になる. |
+| Pointwise Conv | 1x1のカーネルで各ピクセルのチャネル方向だけを線形変換 | (in_C,out_C,K,S,P,D) = (*,*,1,1,0,*) |
+| Depthwise Conv | チャネル毎に区切りを入れて線形変換 | - | (in_C,out_C,K,S,P,D) = (1,in_C,*,*,*,*) |
+| Group Conv | PointWiseとDepthwiseの組み合わせ. チャネル数Cをグループ層Gで`L=C/G`. Lが出力チャネル数になる. (in_C,out_C,K,S,P,D) = (in_C/G,L,*,*,*,*) |
 
 ### img2colとcol2img
 + 作成中
