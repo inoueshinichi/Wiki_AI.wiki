@@ -1,7 +1,8 @@
 ### 参考
 + 畳み込みと相互相関 https://cvml-expertguide.net/terms/cv/image-filtering/convolution-for-image-filtering/
 + 畳み込みと発展形 https://cvml-expertguide.net/terms/dl/layers/convolution-layer/
-+ 
++ ConvTranspose2d https://pytorch.org/docs/stable/generated/torch.nn.ConvTranspose2d.html
+
 
 ### Convolutionの特徴
 + 線形変換
