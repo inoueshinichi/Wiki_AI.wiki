@@ -1,7 +1,8 @@
 # Bertモデル from HuggingFace
 
 ## 参考
-+ https://huggingface.com/transforms/model_doc/bert.html
++ https://huggingface.co/docs/transformers/index
++ https://huggingface.co/transformers/model_doc/bert.html
 
 ### 基底クラス
 + BertForPreTraining
