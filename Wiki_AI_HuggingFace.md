@@ -20,5 +20,24 @@
 | configuration | ハイパーパラメータを扱うクラス |
 | tokenizer | 形態素解析など言語前処理を扱うクラス |
 
+### Transformersライブラリ
+#### TrainingArgumentsモジュール
++ ハイパーパラメータの設定を扱う
++ warm-upやバッチサイズ, オプティマイザの重み減衰率を設定できる
++ 内部はPytorch
++ pytorchと連携する場合, accelerateライブラリのインストールが必要.
 
+#### Trainerモジュール
++ Pytorchに従い, requires_grad=Falseを利用できる.
+```
+e.g.
+# 特徴抽出器の勾配を凍結する
+for param in sc_model.bert.parameters():
+    param.requires_grad = False # True
+
+# 分類器の勾配を凍結する
+for param in sc_model.classifier.parameters():
+    param.requires_grad = False # True
+
+```
 
