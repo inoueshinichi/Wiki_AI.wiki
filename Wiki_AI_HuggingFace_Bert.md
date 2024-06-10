@@ -37,3 +37,46 @@ convert_tokens_to_ids()
 # id -> token
 convert_ids_to_tokens()
 ```
+
+## BertForMaskedLMモデル
+```
+# 出力形式
+y = mask_model(x)
+
+# おそらく名前付きタプル 長さ=1 MaskedLMOutput(loss=None, logits=tensor, hidden_states=None, attentions=None)
+# y[0]でtensorを取り出す
+
+# 文章が連続しているかの判定
+concat_tokens = tokenizer(text1, text2, return_tensor="pt")
+concat_tokens["input_ids"] # Token Embeddings
+concat_tokens["token_type_ids"] # Segment Embeddings
+concat_tokens["attention_mask"] # Attention Mask
+
+# 日本語ニュースの分類
+# ファインチューニング用のデータ「livedoorニュースコーパス」を使用
+# livedoorニュース内のクリエイティブコモンズライセンスが適用されるニュースを収集してHTMLタグを取り除いて作成したもの
+
+"""
+9つのカテゴリ
+1. トピック・ニュース
+2. Sports Watch
+3. ITライフハック
+4. 家電チャンネル
+5. MOVIE ENTER
+6. 独女通信
+7. エスマックス
+8. livedoor
+9. Peachy
+
+コーパスURL
+https://www.rondhuit.com/download.html
+
+# wgetはデフォルトでファイルに保存する
+# `- O -`: ダウンロードしたファイルを標準出力に吐くオプション
+$ wget {URL} - O - | tar xvf - -C /your/path/to/dir
+
+# curlはデフォルトで標準出力に吐く
+# tar xvfの`-`オプションは, 標準入力から受け取るオプション
+# tar xvfの`-C`オプションは, 解凍先ディレクトリを指定するオプション
+$ curl {URL} | tar xvf - -C /your/path/to/dir
+"""
