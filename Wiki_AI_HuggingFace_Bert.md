@@ -80,3 +80,12 @@ $ wget {URL} - O - | tar xvf - -C /your/path/to/dir
 # tar xvfの`-C`オプションは, 解凍先ディレクトリを指定するオプション
 $ curl {URL} | tar xvf - -C /your/path/to/dir
 """
+
+# モデル保存(save)
+jp_sc_model.save_pretrained("your/path/to/dir")
+jp_tokeninzer.save_pretrained("your/path/to/dir")
+
+# モデル読み込み(load)
+loaded_model = BertForSequenceClassification.from_pretrained("your/path/to/dir")
+loaded_jp_tokenizer = BertJapaneseTokenizer.from_pretrained("your/path/to/dir")
+```
