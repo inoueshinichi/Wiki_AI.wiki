@@ -1,7 +1,7 @@
 # Atention 注意機構
 
 ### 参考
-+ Scaled Dot Product Attention https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html#torch.nn.functional.scaled_dot_product_attention
++ https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html#torch.nn.functional.scaled_dot_product_attention
 
 ## CNN系 Attention
 + 異なる経路で特徴マップを作成して, 最後にSoftmaxで注目度[0,1]のフィルタを作成する
