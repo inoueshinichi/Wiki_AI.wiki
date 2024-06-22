@@ -28,7 +28,20 @@
 + Transformer系 Attentionの原型
 + [Encoder]-[Decoder]モデル
 + 最終層の隠れベクトルh(B,N,D)のみを[Decoder]に伝えるので, 系列長Nが長いと学習にする傾向にある.
+```
+[Encoder]   [この]     [小説は]   [好き]    [です] @ 各トークン数: (B,1,V) V: トークン数
+            ↓         ↓        ↓        ↓     @ Embedding: (V,D)   D: 特徴次元数 (B,1,V)@(V,D)=(B,1,D)
+Embed Vec   e1        e2       e3       e4    @ E*: (B,1,D)
+            ↓         ↓        ↓        ↓     @ W_EH: (D,H)
+Hidden Vec  h1        h2       h3       h4    @ H*: (B,1,H)
 
+Inner      [E1_Dot]  [E2_Dot]  [E3_Dot]  [E4_Dot] @ [E1_Dot] = [h1@h1,h1@2,h1@h3,h1@h@4]
+Product      ↓         ↓         ↓　　　　　　↓
+
+Attention  [AW1]     [AW2]     [AW3]     [AW4]    @ [AW1] = Softmax([E1_Dot])
+Weight
+(共起=類似度=関連度)
+```
 
 ### Transformer系 Attention
 + (Q,K,V)を用いる. 
@@ -65,7 +78,7 @@ A' =  N_1  |   |   |   |   |   | -> N_1に対する各N*_kの共起(関連度)�
 
 F = MA' # 系列N_kに対して無視したいN*_kの値を目減りさせるマスク
 
-Out = FV # (B,N,N*)x(N*,D)=(B,N,D)
+Out = FV # (B,N,N*)@(N*,D)=(B,N,D)
 ※ N=N*の時SA
 ```
 
