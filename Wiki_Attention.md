@@ -1,4 +1,4 @@
-# Atention 注意機構
+# Attention 注意機構
 
 ### 参考
 + https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html#torch.nn.functional.scaled_dot_product_attention
