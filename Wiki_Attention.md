@@ -29,18 +29,32 @@
 + [Encoder]-[Decoder]モデル
 + 最終層の隠れベクトルh(B,N,D)のみを[Decoder]に伝えるので, 系列長Nが長いと学習にする傾向にある.
 ```
-[Encoder]   [この]     [小説は]   [好き]    [です] @ 各トークン数: (B,1,V) V: トークン数
-            ↓         ↓        ↓        ↓     @ Embedding: (V,D)   D: 特徴次元数 (B,1,V)@(V,D)=(B,1,D)
-Embed Vec   e1        e2       e3       e4    @ E*: (B,1,D)
-            ↓         ↓        ↓        ↓     @ W_EH: (D,H)
-Hidden Vec  h1        h2       h3       h4    @ H*: (B,1,H)
+[Encoder]
+           [Start]     [この]       [小説は]      [好き]       [です]              @ 各トークン数: (B,1,V) V: トークン数
+            ↓           ↓          ↓           ↓           ↓                  @ Embedding: (V,D)   D: 特徴次元数 (B,1,V)@(V,D)=(B,1,D)
+Embed Vec   e1          e2         e3          e4          e5                 @ E*: (B,1,D)
+            ↓           ↓          ↓           ↓           ↓                  @ W_EH: (D,H)
+Hidden Vec  h1          h2         h3          h4          h5                 @ H*: (B,1,H)
 
-Inner      [E1_Dot]  [E2_Dot]  [E3_Dot]  [E4_Dot] @ [E1_Dot] = [h1@h1,h1@2,h1@h3,h1@h@4]
-Product      ↓         ↓         ↓　　　　　　↓
+Inner      [IP_for_1]  [IP_for_2]  [IP_for_3]  [IP_for_4]  [IP_for_5]         @ [I_for_1] = [h1@h1,h1@2,h1@h3,h1@h@4]
+Product     ↓            ↓          ↓　　　　　　  ↓           ↓
 
-Attention  [AW1]     [AW2]     [AW3]     [AW4]    @ [AW1] = Softmax([E1_Dot])
-Weight     0.55      0.35      0.05      0.05     @ Sum([AW{I}])_i = 1.0
+Attention  [AW1_1]    [AW2_1]    [AW3_1]    [AW4_1]    [AW5_1]                @ [AW1_1] = Softmax([IP_for_1], axis=1)
+Weight     0.55      0.35      0.05      0.02      0.03                       @ Sum([AW2_{i}]) = 1.0
 (共起=類似度=関連度)
+
+[Decoder]
+Decoderの入力にEncoderで取得した共起情報(関連度)を混ぜて入力する
+          [AW1_1][AW2_1][AW3_1][AW4_1][AW5_1]   [AW1_2][AW2_2][AW3_2][AW4_2][AW5_2]  [AW1_3][AW2_3][AW3_3][AW4_3][AW5_3]  .....
+           ↓      ↓      ↓      ↓      ↓        ↓      ↓      ↓      ↓      ↓        ↓      ↓      ↓      ↓      ↓
+          [             Start               ]   [               This              ]  [              novel              ]
+                          ↓                                       ↓                                   ↓
+                  [Context Vector]                        [Context Vector]                    [Context Vector]
+                          ↓                                       ↓                                   ↓
+                  [Context Vector]                        [Context Vector]                    [Context Vector]
+                          ↓                                       ↓                                   ↓
+                       [This]                                   [novel]                              [is]
+          
 ```
 
 ### Transformer系 Attention
