@@ -25,6 +25,9 @@
 ```
 
 ## Seq2Seq系 Attention
++ Transformer系 Attentionの原型
++ [Encoder]-[Decoder]モデル
++ 最終層の隠れベクトルh(B,N,D)のみを[Decoder]に伝えるので, 系列長Nが長いと学習にする傾向にある.
 
 
 ### Transformer系 Attention
@@ -35,24 +38,25 @@
 + 系列Nに対して,計算コストがO(N^2)かかる.
 
 ```
+B: バッチサイズ
 N,N*: 系列長
 D: 特徴次元数
-Q: (N,D) クエリ(要求) 
-K: (N*,D) キー(情報の手がかり)
-V: (N*,D) バリュー(情報ストア)
-AW: (N,N*) Attention Weight 
-A: (N,N*) Attention
-M: (*N) Mask [0,1]
+Q: (B,N,D) クエリ(要求) 
+K: (B,N*,D) キー(情報の手がかり)
+V: (B,N*,D) バリュー(情報ストア)
+AW: (B,N,N*) Attention Weight 
+A: (B,N,N*) Attention
+M: (B,*N) Mask [0,1]
 
-AW = QK^T # (N,N)
-A = Softmax(AW, axis=-1) # (N,N) 行毎に正規化. 各Qに対するKの確率分布(共起率)を作成.
-A' = A/√D # (N,N*) Scaled Dot Product
+AW = QK^T # (B,N,N)
+A = Softmax(AW, axis=-1) # (B,N,N*) 行毎に正規化. 各Qに対するKの確率分布(共起率)を作成.
+A' = A/√D # (B,N,N*) Scaled Dot Product
 
            N*_1 N*_2 ...... N*_N*
            ---------------------
-A' =  N_1  |   |   |   |   |   |
+A' =  N_1  |   |   |   |   |   | -> N_1に対する各N*_kの共起(関連度)と考える事ができる確率分布
            ---------------------   
-      N_2  |   |   |   |   |   |
+      N_2  |   |   |   |   |   | -> N_2に対する各N*_kの共起(関連度)と考える事ができる確率分布
            ---------------------
              ................. 
            ---------------------
@@ -61,7 +65,7 @@ A' =  N_1  |   |   |   |   |   |
 
 F = MA' # 系列N_kに対して無視したいN*_kの値を目減りさせるマスク
 
-Out = FV # (N,N*)x(N*,D)=(N,D)
+Out = FV # (B,N,N*)x(N*,D)=(B,N,D)
 ※ N=N*の時SA
 ```
 
