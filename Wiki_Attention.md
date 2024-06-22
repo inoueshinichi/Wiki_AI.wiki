@@ -4,6 +4,25 @@
 + Scaled Dot Product Attention https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html#torch.nn.functional.scaled_dot_product_attention
 
 ## CNN系 Attention
++ 異なる経路で特徴マップを作成して, 最後にSoftmaxで注目度[0,1]のフィルタを作成する
+```
+   [ResNet]
+       y
+       |----------
+       |          |
+       |     ___________
+       |     | Linear  |
+       |     | Conv2d  |
+       |     | Dropout |
+       |     | Pooling |
+       |     | Sigmoid |
+       |     -----------
+       |          |
+      [x]---------- 
+       |  yに対して注目すべき[0,1]の注意フィルタが作成される  
+       |
+     [out]
+```
 
 ## Seq2Seq系 Attention
 
