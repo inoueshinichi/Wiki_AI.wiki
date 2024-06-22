@@ -39,7 +39,7 @@ Inner      [E1_Dot]  [E2_Dot]  [E3_Dot]  [E4_Dot] @ [E1_Dot] = [h1@h1,h1@2,h1@h3
 Product      ↓         ↓         ↓　　　　　　↓
 
 Attention  [AW1]     [AW2]     [AW3]     [AW4]    @ [AW1] = Softmax([E1_Dot])
-Weight
+Weight     0.55      0.35      0.05      0.05     @ Sum([AW{I}])_i = 1.0
 (共起=類似度=関連度)
 ```
 
