@@ -42,15 +42,28 @@ K: (N*,D) キー(情報の手がかり)
 V: (N*,D) バリュー(情報ストア)
 AW: (N,N*) Attention Weight 
 A: (N,N*) Attention
+M: (*N) Mask [0,1]
 
 AW = QK^T # (N,N)
 A = Softmax(AW, axis=-1) # (N,N) 行毎に正規化. 各Qに対するKの確率分布(共起率)を作成.
 A' = A/√D # (N,N*) Scaled Dot Product
 
-Out = A'V # (N,N*)x(N*,D)=(N,D)
+           N*_1 N*_2 ...... N*_N*
+           ---------------------
+A' =  N_1  |   |   |   |   |   |
+           ---------------------   
+      N_2  |   |   |   |   |   |
+           ---------------------
+             ................. 
+           ---------------------
+      N_N  |   |   |   |   |   |
+           ---------------------
+
+F = MA' # 系列N_kに対して無視したいN*_kの値を目減りさせるマスク
+
+Out = FV # (N,N*)x(N*,D)=(N,D)
 ※ N=N*の時SA
 ```
-
 
 #### 派生種一覧
 | 名前 | 特徴 | 効果 | メリット | デメリット |
@@ -59,5 +72,3 @@ Out = A'V # (N,N*)x(N*,D)=(N,D)
 | MHSA: Multi Head Self Attention | Q,K,Vの(1,D)を(1,D/h)に分割. hはヘッド数. 各ヘッドでSAを行い, 最後に連結して (1,D)に戻す. | - | - | - |
 | CA: Cross Attention | QとKが異なる特徴から生成される. Vは, Q側またはK側. | - | - | - |
 | MHCA: Multi Head Cross Attention | MHSAのCross Attention板 | - | - | - |
-
-
