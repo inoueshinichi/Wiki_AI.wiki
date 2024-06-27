@@ -43,6 +43,7 @@
 | Pointwise Conv | 1x1のカーネルで各ピクセルのチャネル方向だけを線形変換 | (in_C,out_C,K,S,P,D) = (*,*,1,1,0,*) |
 | Depthwise Conv | チャネル毎に区切りを入れて線形変換 | - | (in_C,out_C,K,S,P,D) = (1,in_C,*,*,*,*) |
 | Group Conv | PointWiseとDepthwiseの組み合わせ. チャネル数Cをグループ層Gで`L=C/G`. Lが出力チャネル数になる. (in_C,out_C,K,S,P,D) = (in_C/G,L,*,*,*,*) |
+| Separate Conv | 通常の畳み込み計算量がk^2*in_C*in_H*in_C*out_C から in_C*in_H*in_W*out_C + k^2*in_H*in_W*in_C に計算量が減る | depth-wise conv -> point-wise conv の順番で畳み込みを行うだけ |
 
 ### img2colとcol2img
 + 作成中
