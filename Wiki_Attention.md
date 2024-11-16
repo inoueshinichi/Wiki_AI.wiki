@@ -100,7 +100,7 @@ Out = FV # (B,N,N*)@(N*,D)=(B,N,D)
 #### 派生種一覧
 | 名前 | 特徴 | 効果 | メリット | デメリット |
 | :-- | :-- | :-- | :-- | :-- |
-| SA: Self Attention (Scaled Dot Product Attention) | (Q,K,V)の全てを同一の特徴から作成する. Attention表に基づいてVを一定の割合で混ぜる. | - | - | - |
+| SA: Self Attention (Scaled Dot Product Attention) | (Q,K,V)の全てを同一の特徴から作成する. Attention表に基づいてVを一定の割合で混ぜる. | 各データ間の関連度を自動計算する. 順伝搬時にも勾配計算のような働きをする. | プロンプト入力に使える. マスクすることで, 対象のデータ間の関連度を無視できる. | O(N^2) |
 | MHSA: Multi Head Self Attention | Q,K,Vの(1,D)を(1,D/h)に分割. hはヘッド数. 各ヘッドでSAを行い, 最後に連結して (1,D)に戻す. | 次元数をHead数で分割してそれぞれでSAを実行. その後, 結合して線形変換 | バリエーションを増やして, 特徴間の関連度の解像度を高める | Head数が次元数の整数倍であること |
 | CA: Cross Attention | QとKが異なる特徴から生成される. Vは, Q側またはK側. | - | - | - |
 | MHCA: Multi Head Cross Attention | MHSAのCross Attention板 | - | - | - |
