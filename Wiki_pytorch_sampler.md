@@ -2,7 +2,7 @@
 + インデックス集合からデータセットのインデックスをサンプリングする際のマッピング機能
 
 ## 参考
-+ 
++ https://pytorch.org/docs/stable/data.html#torch.utils.data.Sampler
 +
 
 ## SubsetRandomSampler
