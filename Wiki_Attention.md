@@ -102,5 +102,5 @@ Out = FV # (B,N,N*)@(N*,D)=(B,N,D)
 | :-- | :-- | :-- | :-- | :-- |
 | SA: Self Attention (Scaled Dot Product Attention) | (Q,K,V)の全てを同一の特徴から作成する. Attention表に基づいてVを一定の割合で混ぜる. | - | - | - |
 | MHSA: Multi Head Self Attention | Q,K,Vの(1,D)を(1,D/h)に分割. hはヘッド数. 各ヘッドでSAを行い, 最後に連結して (1,D)に戻す. | - | - | - |
-| CA: Cross Attention | QとKが異なる特徴から生成される. Vは, Q側またはK側. | - | - | - |
+| CA: Cross Attention | QとKが異なる特徴から生成される. Vは, Q側またはK側. | 次元数をHead数で分割してそれぞれでSAを実行. その後, 結合して線形変換 | バリエーションを増やして, 特徴間の関連度の解像度を高める | Head数が次元数の整数倍であること |
 | MHCA: Multi Head Cross Attention | MHSAのCross Attention板 | - | - | - |
