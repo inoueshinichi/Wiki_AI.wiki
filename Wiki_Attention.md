@@ -27,7 +27,7 @@
 ## Seq2Seq系 Attention
 + Transformer系 Attentionの原型
 + [Encoder]-[Decoder]モデル
-+ 最終層の隠れベクトルh(B,N,D)のみを[Decoder]に伝えるので, 系列長Nが長いと学習にする傾向にある.
++ 最終層の隠れベクトルh(B,N,D)のみを[Decoder]に伝えるので, 系列長Nが長いと過学習にする傾向にある.
 ```
 [Encoder]
            [Start]     [この]       [小説は]      [好き]       [です]              @ 各トークン数: (B,1,V) V: トークン数
