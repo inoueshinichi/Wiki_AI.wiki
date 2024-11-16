@@ -77,7 +77,8 @@ M: (B,*N) Mask [0,1]
 
 AW = QK^T # (B,N,N)
 A = Softmax(AW, axis=-1) # (B,N,N*) 行毎に正規化. 各Qに対するKの確率分布(共起率)を作成.
-A' = A/√D # (B,N,N*) Scaled Dot Product
+A' = A/√(D/N) # (B,N,N*) Scaled Dot Product
+T = √(D/N # 温度パラメータ -> T(小): softmaxが入力差に敏感になる, T(大): softmaxが入力差に鈍感になる. Default=1.0 
 
            N*_1 N*_2 ...... N*_N*
            ---------------------
